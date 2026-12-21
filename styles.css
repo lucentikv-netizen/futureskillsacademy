@@ -655,3 +655,7 @@ svg.i { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width:
 .choice-no .ch-ic { color: var(--violet); }
 .lg-tech, .job-tech, .lg-people, .job-people, .lg-field, .job-field, .skill-human, .skill-tech, .skill-both { --g: #4b3fd8; }
 .skill-cta .skill-ic { background: rgba(255,255,255,.12) !important; color: #fff; }
+.game-rules li { align-items: flex-start; line-height: 1.5; }
+.game-rules li > span[aria-hidden] { flex: none; display: inline-flex; height: 1.5em; align-items: center; }
+.game-rules .rule-txt { flex: 1; min-width: 0; }
+.game-rules kbd { margin: 0 .15em; vertical-align: .05em; }
