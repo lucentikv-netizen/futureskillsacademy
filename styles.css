@@ -690,3 +690,26 @@ svg.i { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width:
   .stepper button:not([aria-selected="true"]) .lbl { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .stepper button[aria-selected="true"] .lbl { white-space: nowrap; }
 }
+
+/* Section photos (Higgsfield, AI-generated) */
+.bg-photo { position: absolute; inset: 0; z-index: -2; }
+.bg-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 80% center; }
+.bg-photo::after { content: ""; position: absolute; inset: 0; background:
+  linear-gradient(90deg, rgba(7,11,31,.92) 0%, rgba(7,11,31,.7) 40%, rgba(7,11,31,.12) 100%),
+  linear-gradient(180deg, rgba(7,11,31,.1) 0%, rgba(7,11,31,.35) 55%, rgba(7,11,31,.9) 100%); }
+.careers-top { display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; margin-bottom: clamp(1.5rem, 3vw, 2.5rem); }
+.careers-top .section-head { margin-bottom: 0; }
+.sec-photo { margin: 0; border-radius: 20px; overflow: hidden; box-shadow: 0 30px 60px -36px rgba(23,18,61,.55); background: var(--lav); }
+.sec-photo img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+.sec-photo-tall { margin-top: 2rem; max-width: 460px; }
+.sec-photo-tall img { aspect-ratio: 4 / 5; }
+@media (max-width: 860px) {
+  .careers-top { grid-template-columns: 1fr; }
+  .bg-photo { bottom: auto; height: min(560px, 70vh); }
+  .bg-photo img { object-position: 88% center; }
+  .bg-photo::after { background:
+    linear-gradient(90deg, rgba(7,11,31,.75) 0%, rgba(7,11,31,.35) 100%),
+    linear-gradient(180deg, rgba(7,11,31,.15) 0%, rgba(7,11,31,.55) 55%, #070b1f 100%); }
+  .sec-photo-tall { max-width: none; margin-top: 1.5rem; }
+  .sec-photo-tall img { aspect-ratio: 4 / 3; object-position: center 30%; }
+}
