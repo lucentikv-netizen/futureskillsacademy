@@ -32,7 +32,7 @@
   }
 
   /* How a machine learns: four steps, each with its own picture */
-  const ico = n => `<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+  const ico = n => `<svg class="i" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-${n}"/></svg>`;
   const C = ico("cat"), D = ico("dog");
   const chip = (e, label, i) => `<div class="chip ${label}" style="--d:${i * 45}ms"><span class="em">${e}</span><span class="tag">${label}</span></div>`;
   const row = (e, guess, conf, state, i) => `<div class="pred ${state}" style="--d:${i * 90}ms">
