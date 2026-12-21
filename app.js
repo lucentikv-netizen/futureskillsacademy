@@ -273,33 +273,28 @@
     } else start();
   }
 
-  /* Section headings decode like a computer resolving text */
+  /* Section headings: each word rises into place, one after another */
   if (!reduceMotion && "IntersectionObserver" in window) {
-    const glyphs = "01<>/{}[]#*+=~ABCDEFXYZ";
-    const esc = c => c === "<" ? "&lt;" : c === ">" ? "&gt;" : c === "&" ? "&amp;" : c;
-    const decode = el => {
-      const text = el.textContent;
-      el.setAttribute("aria-label", text);
-      el.classList.add("decode");
-      const total = 22; let frame = 0;
-      const run = () => {
-        const shown = Math.floor((frame / total) * text.length);
-        let html = "";
-        for (let i = 0; i < text.length; i++) {
-          const ch = text[i];
-          if (i < shown || ch === " ") html += esc(ch);
-          else html += `<span class="glyph">${esc(glyphs[(Math.random() * glyphs.length) | 0])}</span>`;
-        }
-        el.innerHTML = `<span aria-hidden="true">${html}</span>`;
-        if (frame++ < total) requestAnimationFrame(() => setTimeout(run, 28));
-        else { el.textContent = text; el.removeAttribute("aria-label"); el.classList.remove("decode"); }
-      };
-      run();
-    };
+    const esc = t => t.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    const heads = $$("main h2").filter(h => !h.children.length);
+    heads.forEach(h => {
+      const text = h.textContent.trim();
+      const words = text.split(/\s+/);
+      h.dataset.text = text;
+      h.setAttribute("aria-label", text);
+      h.classList.add("words");
+      h.innerHTML = `<span aria-hidden="true">${words.map((w, i) => `<span class="hw"><span style="--d:${i * 70}ms">${esc(w)}</span></span>`).join(" ")}</span>`;
+    });
     const hObs = new IntersectionObserver(entries => entries.forEach(en => {
-      if (en.isIntersecting) { hObs.unobserve(en.target); decode(en.target); }
-    }), { rootMargin: "0px 0px -15% 0px" });
-    $$("main h2").forEach(h => { if (!h.children.length) hObs.observe(h); });
+      if (!en.isIntersecting) return;
+      const h = en.target;
+      hObs.unobserve(h);
+      h.classList.add("words-on");
+      const n = h.querySelectorAll(".hw").length;
+      /* when the last word has landed, put the plain heading back */
+      setTimeout(() => { h.textContent = h.dataset.text; h.removeAttribute("aria-label"); h.classList.remove("words", "words-on"); }, (n - 1) * 70 + 900);
+    }), { rootMargin: "0px 0px -12% 0px" });
+    heads.forEach(h => hObs.observe(h));
   }
 
   /* Current section in nav */
@@ -317,7 +312,7 @@
 
     /* Gentle reveal on scroll */
     if (!reduceMotion) {
-      const items = $$(".section-head, .horizons article, .path, .job, .skill, .every-job");
+      const items = $$(".section-head > p, .horizons article, .path, .job, .skill, .every-job");
       items.forEach(el => el.classList.add("reveal"));
       const revObs = new IntersectionObserver(entries => entries.forEach(en => {
         if (en.isIntersecting) { en.target.classList.add("in"); revObs.unobserve(en.target); }

@@ -152,8 +152,11 @@ a { color: var(--violet); }
 .site-footer nav a { display: block; color: #b9b6d3; text-decoration: none; padding: .3rem 0; }
 .site-footer nav a:hover { color: #fff; text-decoration: underline; }
 
-/* Heading decode + reveal */
-.decode .glyph { color: var(--violet-2); }
+/* Heading word rise + reveal */
+.words .hw { display: inline-block; overflow: hidden; vertical-align: top; padding: 0 .02em .16em; margin-bottom: -.16em; }
+.words .hw > span { display: inline-block; transform: translateY(110%); opacity: 0; transition: transform .8s cubic-bezier(.16, .8, .24, 1), opacity .45s ease; transition-delay: var(--d, 0ms); }
+.words.words-on .hw > span { transform: none; opacity: 1; }
+.section-head > p.reveal { transition-delay: .28s; }
 .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
 .reveal.in { opacity: 1; transform: none; }
 .horizons article:nth-child(2).reveal.in { transform: translateY(-1rem); }
