@@ -547,3 +547,14 @@ svg.i { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width:
   .jobs-marquee .job { flex-basis: 220px; margin-right: .7rem; }
   .jobs-marquee.is-running .jobs-track { animation-duration: 45s; }
 }
+
+/* Skills on phones: one card per row so the text has room (2 columns + side icon was too narrow) */
+@media (max-width: 640px) {
+  .skills-grid { grid-template-columns: 1fr; gap: .65rem; }
+  .skill:not(.skill-cta) { padding: .95rem 1rem; column-gap: .85rem; }
+  .skill:not(.skill-cta) .skill-ic { width: 42px; height: 42px; font-size: 1.25rem; border-radius: 12px; }
+  .skill h4 { font-size: 1rem; margin-bottom: .2rem; }
+  .skill p { font-size: .9rem; line-height: 1.45; }
+  .skill-tag { white-space: nowrap; }
+  .skill-cta a { padding: 1rem; }
+}
