@@ -27,6 +27,7 @@ p { margin: 0 0 1em; }
 a { color: var(--violet); }
 [hidden] { display: none !important; }
 :focus-visible { outline: 3px solid var(--violet-2); outline-offset: 3px; border-radius: 6px; }
+main[tabindex="-1"]:focus, section[tabindex="-1"]:focus { outline: none; }
 
 .wrap { width: min(1180px, 100% - 2.5rem); margin-inline: auto; }
 .skip { position: absolute; left: -999px; top: 0; background: #fff; color: var(--violet); padding: .7rem 1rem; z-index: 99; font-weight: 700; }

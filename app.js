@@ -16,6 +16,31 @@
   nav.addEventListener("click", e => { if (e.target.closest("a")) closeMenu(); });
   document.addEventListener("keydown", e => { if (e.key === "Escape" && nav.classList.contains("open")) { closeMenu(); toggle.focus(); } });
 
+  /* Clean address bar: in-page links scroll to their section without adding
+     "#section" to the URL, and an incoming link like /#careers is tidied once
+     the page has scrolled there. Smooth scrolling and the header offset come
+     from the CSS (scroll-behavior, scroll-padding-top). */
+  const cleanUrl = () => { if (location.hash) history.replaceState(history.state, "", location.pathname + location.search); };
+  document.addEventListener("click", e => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const a = e.target.closest("a[href]");
+    if (!a) return;
+    const href = a.getAttribute("href");
+    const id = a.classList.contains("brand") ? "top" : href.startsWith("#") ? href.slice(1) : "";
+    const target = id && document.getElementById(id);
+    if (!target) return;
+    e.preventDefault();
+    if (id === "top") scrollTo(0, 0); else target.scrollIntoView();
+    if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
+    target.focus({ preventScroll: true });
+    cleanUrl();
+  });
+  if (location.hash) addEventListener("load", () => {
+    const t = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (t) t.scrollIntoView({ behavior: "instant" });
+    cleanUrl();
+  }, { once: true });
+
   /* Brand film: plays muted while on screen; click, tap, Space or Enter pauses it.
      Respects reduced motion and Save-Data. */
   const film = $(".film-video");
