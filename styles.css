@@ -456,14 +456,6 @@ svg.i { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width:
     }
 
 /* Benefits explorer: auto-play */
-.explorer-bar { display: flex; justify-content: flex-end; margin: -.5rem 0 .9rem; }
-.auto-toggle { display: inline-flex; align-items: center; gap: .5rem; min-height: 40px; padding: .45rem .95rem .45rem .8rem; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--ink); font: 650 .9rem var(--font); cursor: pointer; transition: border-color .2s ease, color .2s ease; }
-.auto-toggle:hover { border-color: var(--violet-2); color: var(--violet); }
-.at-ic { position: relative; width: 10px; height: 12px; }
-.at-ic::before, .at-ic::after { content: ""; position: absolute; top: 0; width: 3px; height: 12px; border-radius: 1px; background: currentColor; }
-.at-ic::before { left: 1px; } .at-ic::after { right: 1px; }
-.auto-toggle.is-off .at-ic::after { display: none; }
-.auto-toggle.is-off .at-ic::before { left: 1px; width: 0; height: 0; background: none; border-radius: 0; border-style: solid; border-width: 6px 0 6px 10px; border-color: transparent transparent transparent currentColor; }
 .sec-progress { position: absolute; left: 14px; right: 14px; bottom: 5px; height: 3px; border-radius: 3px; overflow: hidden; pointer-events: none; }
 .sector-list button[aria-selected="true"] .sec-progress { background: #ecebff; }
 .sec-progress i { display: block; height: 100%; border-radius: inherit; background: var(--violet); transform-origin: left center; transform: scaleX(0); }
@@ -484,10 +476,8 @@ svg.i { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width:
 @keyframes spIcon { from { opacity: 0; transform: scale(.7) rotate(-8deg); } to { opacity: 1; transform: none; } }
 @media (max-width: 860px) {
   .explorer { --auto-dur: 9s; }
-  .explorer-bar { margin: -.3rem 0 .6rem; }
   .sec-progress { left: 10px; right: 10px; bottom: 3px; }
 }
-@media (prefers-reduced-motion: reduce) { .explorer-bar { display: none; } }
 
 /* Brand film */
 .film-band { background: radial-gradient(ellipse 55% 50% at 50% 62%, rgba(60,44,160,.22), transparent 75%), #05040c; color: #fff; }
@@ -528,6 +518,4 @@ svg.i { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width:
   .sector-list button .sec-progress { left: 46px; right: 16px; bottom: 6px; height: 2px; }
   .sector-list button[aria-selected="true"] .sec-progress { background: rgba(255, 255, 255, .28); }
   .sector-list button[aria-selected="true"] .sec-progress i { background: #fff; }
-  .explorer-bar { margin: -.4rem 0 .5rem; }
-  .auto-toggle { min-height: 40px; padding: .35rem .85rem .35rem .75rem; font-size: .85rem; }
 }

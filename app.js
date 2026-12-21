@@ -134,7 +134,6 @@
     `<button role="tab" id="sector-tab-${i}" aria-controls="sector-panel" aria-selected="false" tabindex="-1"><span class="sec-ic">${icon(s.icon)}</span><span>${s.name}</span><span class="sec-progress" aria-hidden="true"><i></i></span></button>`).join("");
   const sectorBtns = $$("button", sectorList);
   const explorer = $(".explorer");
-  const autoBtn = $(".auto-toggle");
   let sectorNow = 0, swapToken = 0;
   function sectorHTML(n) {
     const s = sectors[n], prev = sectors[(n + sectors.length - 1) % sectors.length], next = sectors[(n + 1) % sectors.length];
@@ -198,11 +197,6 @@
     explorer.classList.toggle("is-paused", !running);
     explorer.classList.toggle("auto-off", auto.stopped);
     sectorPanel.setAttribute("aria-live", auto.stopped ? "polite" : "off");
-    if (autoBtn) {
-      autoBtn.classList.toggle("is-off", auto.stopped);
-      $(".at-txt", autoBtn).textContent = auto.stopped ? "Play" : "Pause";
-      autoBtn.setAttribute("aria-label", auto.stopped ? "Play: move through the areas automatically" : "Pause automatic change");
-    }
   }
   function stopAuto() { if (!auto.stopped) { auto.stopped = true; syncAuto(); } }
   sectorList.addEventListener("animationend", e => {
@@ -210,7 +204,6 @@
     const n = (sectorNow + 1) % sectors.length;
     showSector(n, true); centreTab(n);
   });
-  if (autoBtn) autoBtn.addEventListener("click", () => { auto.stopped = !auto.stopped; auto.focus = false; syncAuto(); });
   explorer.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") { auto.hover = true; syncAuto(); } });
   explorer.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") { auto.hover = false; syncAuto(); } });
   explorer.addEventListener("focusin", e => { if (e.target.matches(":focus-visible")) { auto.focus = true; syncAuto(); } });
