@@ -32,7 +32,8 @@
   }
 
   /* How a machine learns: four steps, each with its own picture */
-  const C = "🐱", D = "🐶";
+  const ico = n => `<svg class="i" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+  const C = ico("cat"), D = ico("dog");
   const chip = (e, label, i) => `<div class="chip ${label}" style="--d:${i * 45}ms"><span class="em">${e}</span><span class="tag">${label}</span></div>`;
   const row = (e, guess, conf, state, i) => `<div class="pred ${state}" style="--d:${i * 90}ms">
       <span class="em">${e}</span>
@@ -93,43 +94,43 @@
   /* Benefits explorer */
   const icon = p => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
   const sectors = [
-    { name: "Health", color: "#e5484d", icon: '<path d="M12 21s-7-4.5-9-9.5C1.6 7.8 4 4 7.5 4c2 0 3.4 1.1 4.5 2.6C13.1 5.1 14.5 4 16.5 4 20 4 22.4 7.8 21 11.5c-2 5-9 9.5-9 9.5z"/><path d="M8 12h2l1.5-3 2 6 1.5-3h2"/>',
+    { name: "Health", icon: '<path d="M12 21s-7-4.5-9-9.5C1.6 7.8 4 4 7.5 4c2 0 3.4 1.1 4.5 2.6C13.1 5.1 14.5 4 16.5 4 20 4 22.4 7.8 21 11.5c-2 5-9 9.5-9 9.5z"/><path d="M8 12h2l1.5-3 2 6 1.5-3h2"/>',
       intro: "AI helps doctors spot disease earlier and gives more people access to care.",
       today: ["Reading X-rays, eye scans and skin photos to flag problems for a doctor to check.", "Speeding up the search for new medicine candidates.", "Warning hospital staff when a patient may be getting worse.", "Writing up doctors' notes so they spend more time with patients."],
       next: ["Treatment matched to each person's genes and history.", "Cancer and heart disease caught years earlier.", "Health helpers on a basic phone for places with few doctors."] },
-    { name: "Education", color: "#1a8fd8", icon: '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/>',
+    { name: "Education", icon: '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5"/>',
       intro: "AI can give every learner patient, personal help, at any hour.",
       today: ["Tutors that explain a problem step by step instead of giving the answer.", "Practice that gets harder or easier depending on how you are doing.", "Translating lessons into a student's home language.", "Helping teachers plan lessons and give feedback faster."],
       next: ["A personal tutor for every child, rich or poor.", "Lessons that adapt to how each student learns best.", "More teacher time for the human side of teaching."] },
-    { name: "Farming and food", color: "#2f9e44", icon: '<path d="M12 22V10"/><path d="M12 14c-4 0-6-3-6-7 4 0 6 3 6 7z"/><path d="M12 11c0-4 2-7 6-7 0 4-2 7-6 7z"/>',
+    { name: "Farming and food", icon: '<path d="M12 22V10"/><path d="M12 14c-4 0-6-3-6-7 4 0 6 3 6 7z"/><path d="M12 11c0-4 2-7 6-7 0 4-2 7-6 7z"/>',
       intro: "AI helps farmers grow more food with less water, land and chemicals.",
       today: ["Phone apps that identify crop diseases from a photo of a leaf.", "Satellites and drones showing which parts of a field need water or care.", "Local weather and market-price forecasts sent to farmers."],
       next: ["Robots that remove weeds without spraying chemicals.", "New crop varieties that handle heat and drought, developed faster.", "Less food wasted between farm and plate."] },
-    { name: "Climate and nature", color: "#0c9b8a", icon: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>',
+    { name: "Climate and nature", icon: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>',
       intro: "AI helps us measure, predict and reduce damage to the planet.",
       today: ["Faster, more accurate weather and flood forecasts.", "Satellite images that track forest loss and gas leaks.", "Balancing power grids that run on changing sun and wind.", "Counting and tracking wildlife from camera traps and sounds."],
       next: ["New materials for better batteries and solar panels.", "Buildings and factories that waste far less energy.", "Detailed local plans for heatwaves, floods and droughts."] },
-    { name: "Accessibility", color: "#7c5cff", icon: '<circle cx="12" cy="4.5" r="2"/><path d="M5 8.5l7 1.5 7-1.5M12 10v5l-3 6M12 15l3 6"/>',
+    { name: "Accessibility", icon: '<circle cx="12" cy="4.5" r="2"/><path d="M5 8.5l7 1.5 7-1.5M12 10v5l-3 6M12 15l3 6"/>',
       intro: "AI is opening up the world for people with disabilities.",
       today: ["Apps that describe photos and surroundings for blind and low-vision people.", "Live captions on calls, videos and in classrooms.", "Voice control for people who cannot use a keyboard or touch screen.", "Recreated voices for people who are losing the ability to speak."],
       next: ["Real-time sign language translation.", "Smart glasses that read signs and recognise faces on request.", "Learning tools tailored to dyslexia and other needs."] },
-    { name: "Science", color: "#d9480f", icon: '<path d="M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2h12.4a1.5 1.5 0 0 0 1.3-2L14 9V3"/><path d="M7 15h10"/>',
+    { name: "Science", icon: '<path d="M9 3h6M10 3v6L4.5 19a1.5 1.5 0 0 0 1.3 2h12.4a1.5 1.5 0 0 0 1.3-2L14 9V3"/><path d="M7 15h10"/>',
       intro: "AI is becoming a research partner that can sift huge amounts of data.",
       today: ["Predicting the 3D shapes of proteins, a key step in understanding life and disease.", "Finding planets, galaxies and signals in telescope data.", "Searching millions of possible materials for useful new ones."],
       next: ["AI that suggests experiments and helps scientists test ideas faster.", "Progress on hard problems such as clean fusion energy.", "Discoveries shared openly so every country benefits."] },
-    { name: "Transport", color: "#0891b2", icon: '<path d="M5 17h14M6 17l1.5-6h9L18 17"/><circle cx="8" cy="18" r="1.5"/><circle cx="16" cy="18" r="1.5"/><path d="M8 11l1-4h6l1 4"/>',
+    { name: "Transport", icon: '<path d="M5 17h14M6 17l1.5-6h9L18 17"/><circle cx="8" cy="18" r="1.5"/><circle cx="16" cy="18" r="1.5"/><path d="M8 11l1-4h6l1 4"/>',
       intro: "AI is making travel safer, cleaner and easier to plan.",
       today: ["Maps that predict traffic and suggest faster routes.", "Cars that brake automatically to avoid a crash.", "Self-driving taxis operating in some cities.", "Smarter timing of traffic lights and public transport."],
       next: ["Fewer road deaths, since most crashes involve human error.", "Shared self-driving transport for people who cannot drive.", "Less congestion and pollution in cities."] },
-    { name: "Safety and disasters", color: "#d97706", icon: '<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+    { name: "Safety and disasters", icon: '<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
       intro: "AI helps protect people from disasters, fraud and online attacks.",
       today: ["Early warnings for floods and wildfires.", "Banks spotting fraud on your card within seconds.", "Detecting cyberattacks and scam messages.", "Drones and image analysis helping search-and-rescue teams."],
       next: ["Warnings that reach every phone in time to act.", "Faster damage maps after earthquakes and storms.", "Stronger defences against online scams aimed at older people and children."] },
-    { name: "Work and business", color: "#4b3fd8", icon: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/>',
+    { name: "Work and business", icon: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/>',
       intro: "AI takes on repetitive tasks so people can focus on harder, more human work.",
       today: ["Assistants that draft emails, summarise meetings and write code.", "Small shops selling worldwide with instant translation.", "Forecasting demand so businesses waste less stock.", "Customer help available around the clock."],
       next: ["New jobs and businesses that do not exist yet.", "Anyone with an idea able to build an app or service.", "Shorter, safer working days if gains are shared fairly."] },
-    { name: "Arts and culture", color: "#c026d3", icon: '<path d="M12 3a9 9 0 1 0 0 18c1 0 1.5-.8 1.5-1.5 0-1.5-1.5-1.5-1.5-3 0-1 .8-1.5 2-1.5h2a5 5 0 0 0 5-5C21 6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7" r="1"/>',
+    { name: "Arts and culture", icon: '<path d="M12 3a9 9 0 1 0 0 18c1 0 1.5-.8 1.5-1.5 0-1.5-1.5-1.5-1.5-3 0-1 .8-1.5 2-1.5h2a5 5 0 0 0 5-5C21 6 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7" r="1"/>',
       intro: "AI is a new creative tool, and it raises new questions about creativity.",
       today: ["Restoring old photos, films and damaged recordings.", "Tools that help musicians, designers and filmmakers try ideas quickly.", "Translating books, films and games into more languages.", "Rebuilding damaged historical sites and texts in 3D."],
       next: ["New art forms mixing human and machine ideas.", "Fair rules so artists are credited and paid when their work trains AI.", "Saving endangered languages with speech and text tools."] }
@@ -139,7 +140,7 @@
   const tick = icon('<path d="M5 12.5l4.5 4.5L19 7.5"/>');
   const spark = icon('<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/>');
   sectorList.innerHTML = sectors.map((s, i) =>
-    `<button role="tab" id="sector-tab-${i}" aria-controls="sector-panel" aria-selected="false" tabindex="-1" style="--c:${s.color}"><span class="sec-ic">${icon(s.icon)}</span><span>${s.name}</span></button>`).join("");
+    `<button role="tab" id="sector-tab-${i}" aria-controls="sector-panel" aria-selected="false" tabindex="-1"><span class="sec-ic">${icon(s.icon)}</span><span>${s.name}</span></button>`).join("");
   const sectorBtns = $$("button", sectorList);
   let sectorNow = 0;
   function showSector(n) {
@@ -147,7 +148,6 @@
     sectorNow = n;
     sectorBtns.forEach((b, i) => { b.setAttribute("aria-selected", String(i === n)); b.tabIndex = i === n ? 0 : -1; });
     sectorPanel.setAttribute("aria-labelledby", `sector-tab-${n}`);
-    sectorPanel.style.setProperty("--c", s.color);
     sectorPanel.innerHTML = `
       <header class="sp-head">
         <span class="sp-ic" aria-hidden="true">${icon(s.icon)}</span>
@@ -183,14 +183,14 @@
 
   /* Quiz game: AI or not AI? */
   const questions = [
-    ["🧮", "A calculator adding two numbers", false, "A calculator follows fixed rules written by people. It never learns."],
-    ["🎵", "A music app suggesting songs you might like", true, "It learns from what you and millions of others listen to."],
-    ["⏰", "A timer that turns on a light at 7 pm", false, "It just follows one rule: at 7 pm, switch on."],
-    ["📱", "Unlocking your phone with your face", true, "It learned to recognise faces from huge numbers of examples."],
-    ["📧", "Your email moving scam messages to spam", true, "Spam filters learn from millions of messages people marked as junk."],
-    ["🍿", "The popcorn button on a microwave", false, "It runs a preset time and power level. No learning involved."],
-    ["🗣️", "A voice assistant answering a spoken question", true, "It uses AI to turn speech into text, understand it and reply."],
-    ["📊", "A spreadsheet adding up a column of numbers", false, "That is a simple formula. Useful, but not AI."]
+    ["calc", "A calculator adding two numbers", false, "A calculator follows fixed rules written by people. It never learns."],
+    ["music", "A music app suggesting songs you might like", true, "It learns from what you and millions of others listen to."],
+    ["clock", "A timer that turns on a light at 7 pm", false, "It just follows one rule: at 7 pm, switch on."],
+    ["phone", "Unlocking your phone with your face", true, "It learned to recognise faces from huge numbers of examples."],
+    ["mail", "Your email moving scam messages to spam", true, "Spam filters learn from millions of messages people marked as junk."],
+    ["microwave", "The popcorn button on a microwave", false, "It runs a preset time and power level. No learning involved."],
+    ["mic", "A voice assistant answering a spoken question", true, "It uses AI to turn speech into text, understand it and reply."],
+    ["sheet", "A spreadsheet adding up a column of numbers", false, "That is a simple formula. Useful, but not AI."]
   ];
   const game = $("#game");
   const g = sel => game.querySelector(sel);
@@ -221,7 +221,7 @@
   function showRound() {
     const [em, text] = questions[qi];
     answered = false;
-    emoji.textContent = em;
+    emoji.innerHTML = ico(em);
     qText.textContent = text;
     hudRound.textContent = qi + 1;
     dots.forEach((d, i) => d.classList.toggle("now", i === qi));
@@ -252,7 +252,7 @@
     hudStreakBox.classList.toggle("hot", streak >= 2);
     if (right && !reduceMotion) { floatPts.textContent = `+${gained}`; replay(floatPts, "show"); }
     resHead.innerHTML = right
-      ? `<span class="tag-ok">Correct!</span> +${gained} points${streak >= 2 ? ` · 🔥 ${streak} in a row` : ""}`
+      ? `<span class="tag-ok">Correct!</span> +${gained} points${streak >= 2 ? ` · ${streak} in a row` : ""}`
       : `<span class="tag-no">Not quite.</span> ${isAI ? "This uses AI." : "This is not AI."}`;
     resWhy.textContent = why;
     gNext.textContent = qi === questions.length - 1 ? "See results" : "Next round";
