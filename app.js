@@ -338,4 +338,18 @@
       items.forEach(el => revObs.observe(el));
     }
   }
+
+  /* Jobs row: clone the list once so it can loop; pause while off-screen or the tab is hidden */
+  const jobsBox = document.getElementById("jobs-marquee");
+  if (jobsBox && !reduceMotion) {
+    const list = jobsBox.querySelector(".jobs");
+    const copy = list.cloneNode(true);
+    copy.setAttribute("aria-hidden", "true");
+    copy.inert = true;
+    list.after(copy);
+    jobsBox.classList.add("is-running");
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(([e]) => jobsBox.classList.toggle("is-paused", !e.isIntersecting)).observe(jobsBox);
+    }
+  }
 })();

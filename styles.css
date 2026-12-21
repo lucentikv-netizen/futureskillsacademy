@@ -533,3 +533,17 @@ svg.i { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width:
   .sector-list button[aria-selected="true"] .sec-progress { background: rgba(255, 255, 255, .28); }
   .sector-list button[aria-selected="true"] .sec-progress i { background: #fff; }
 }
+
+/* Jobs: auto-scrolling row (JS clones the list; without JS or with reduced motion it is a swipeable row) */
+.jobs-marquee { margin-inline: calc(-1 * clamp(0px, 2vw, 1rem)); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.jobs-marquee::-webkit-scrollbar { display: none; }
+.jobs-track { display: flex; width: max-content; padding: 6px clamp(0px, 2vw, 1rem) 10px; }
+.jobs-marquee .jobs { display: flex; gap: 0; }
+.jobs-marquee .job { flex: 0 0 clamp(230px, 22vw, 270px); margin-right: .9rem; scroll-snap-align: start; }
+.jobs-marquee.is-running { overflow: hidden; scroll-snap-type: none; -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); }
+.jobs-marquee.is-running .jobs-track { animation: logoScroll 60s linear infinite; }
+.jobs-marquee.is-running:hover .jobs-track, .jobs-marquee.is-running:focus-within .jobs-track, .jobs-marquee.is-paused .jobs-track { animation-play-state: paused; }
+@media (max-width: 640px) {
+  .jobs-marquee .job { flex-basis: 220px; margin-right: .7rem; }
+  .jobs-marquee.is-running .jobs-track { animation-duration: 45s; }
+}
