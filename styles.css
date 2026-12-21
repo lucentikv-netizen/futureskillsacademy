@@ -238,7 +238,6 @@ main[tabindex="-1"]:focus, section[tabindex="-1"]:focus { outline: none; }
 .logos li:hover { color: var(--ink); }
 .logos li:hover img { filter: none; opacity: 1; }
 @keyframes logoScroll { to { transform: translateX(-50%); } }
-.fine { font-size: .85rem; color: #8b88a6; margin-top: 2.2rem; padding-top: 1.4rem; border-top: 1px solid rgba(255,255,255,.1); }
 @media (max-width: 560px) {
   .logos li { font-size: 1rem; }
   .logos li img { height: 24px; }
