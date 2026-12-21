@@ -16,30 +16,29 @@
   nav.addEventListener("click", e => { if (e.target.closest("a")) closeMenu(); });
   document.addEventListener("keydown", e => { if (e.key === "Escape" && nav.classList.contains("open")) { closeMenu(); toggle.focus(); } });
 
-  /* Brand film: plays muted while on screen; respects reduced motion and Save-Data */
+  /* Brand film: plays muted while on screen; click, tap, Space or Enter pauses it.
+     Respects reduced motion and Save-Data. */
   const film = $(".film-video");
   if (film) {
-    const filmBtn = $(".film-toggle");
     const saveData = !!(navigator.connection && navigator.connection.saveData);
     let userPaused = false;
-    const setBtn = playing => {
-      filmBtn.classList.toggle("paused", !playing);
-      filmBtn.setAttribute("aria-label", playing ? "Pause video" : "Play video");
-    };
-    const play = () => { const p = film.play(); if (p) p.catch(() => setBtn(false)); };
-    film.addEventListener("play", () => setBtn(true));
-    film.addEventListener("pause", () => setBtn(false));
-    filmBtn.addEventListener("click", () => {
+    const play = () => { const p = film.play(); if (p) p.catch(() => {}); };
+    const toggleFilm = () => {
       if (film.paused) { userPaused = false; play(); } else { userPaused = true; film.pause(); }
-    });
+    };
     if (reduceMotion || saveData) {
       film.controls = true;
-      filmBtn.hidden = true;
-    } else if ("IntersectionObserver" in window) {
-      new IntersectionObserver(([en]) => {
-        if (en.intersectionRatio >= 0.4) { if (!userPaused) play(); }
-        else if (!film.paused) film.pause();
-      }, { threshold: [0, 0.4] }).observe(film);
+    } else {
+      film.addEventListener("click", toggleFilm);
+      film.addEventListener("keydown", e => {
+        if (e.key === " " || e.key === "Enter") { e.preventDefault(); toggleFilm(); }
+      });
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver(([en]) => {
+          if (en.intersectionRatio >= 0.4) { if (!userPaused) play(); }
+          else if (!film.paused) film.pause();
+        }, { threshold: [0, 0.4] }).observe(film);
+      }
     }
   }
 

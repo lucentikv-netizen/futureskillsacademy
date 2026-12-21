@@ -749,11 +749,18 @@ svg.i { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width:
 @media (prefers-reduced-motion: reduce) { .explorer-bar { display: none; } }
 
 /* Brand film */
-.film-band { background: radial-gradient(1000px 560px at 50% 62%, rgba(75,63,216,.34), transparent 70%), #05040c; color: #fff; }
+.film-band { background: radial-gradient(ellipse 55% 50% at 50% 62%, rgba(60,44,160,.22), transparent 75%), #05040c; color: #fff; }
 .film-band h2 { color: #fff; }
 .film-band .lead { color: #c8c6ee; margin-inline: auto; }
 .film-head { margin-inline: auto; text-align: center; }
 .film { margin: 0; }
-.film-frame { position: relative; border-radius: var(--radius); overflow: hidden; background: #05040c; box-shadow: 0 0 0 1px rgba(143,141,255,.3), 0 40px 90px -40px rgba(75,63,216,.9); }
-.film-video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #05040c; }
-.film figcaption { margin-top: 1rem; text-align: center; font-size: .9rem; color: #9d9ac4; }
+.film-frame { position: relative; }
+.film-video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #05040c; outline: none; }
+/* No frame: the picture's edges dissolve into the section background */
+.film-video:not([controls]) {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent), linear-gradient(transparent, #000 8%, #000 92%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent), linear-gradient(transparent, #000 8%, #000 92%, transparent);
+  mask-composite: intersect; }
+.film-video:not([controls]) { cursor: pointer; }
+.film-frame:has(.film-video:focus-visible) { outline: 3px solid #8f8dff; outline-offset: 4px; border-radius: 6px; }
