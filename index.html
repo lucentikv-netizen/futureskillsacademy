@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Future Skills Academy: the future of AI and how it helps the world</title>
+<meta name="description" content="A free, plain-language guide for students, parents and teachers: what AI is, how it learns, its benefits in health, education, farming and climate, the future of AI, careers, and how to use it responsibly.">
+<meta name="theme-color" content="#4b3fd8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; font-src 'self'; connect-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Future Skills Academy: the future of AI and how it helps the world">
+<meta property="og:description" content="A free, plain-language guide for students, parents and teachers to what AI is, how it helps, what comes next and how to use it well.">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="images/students-ai-1400.webp" as="image" type="image/webp" imagesrcset="images/students-ai-700.webp 700w, images/students-ai-1400.webp 1400w" imagesizes="(max-width: 860px) 100vw, 55vw">
+<link rel="stylesheet" href="styles.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="#top"><img src="brand/logo-white.svg" width="193" height="52" alt="Future Skills Academy"></a>
+    <button type="button" class="menu-toggle" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <a href="#what">What is AI</a>
+      <a href="#benefits">Benefits</a>
+      <a href="#future">The future</a>
+      <a href="#careers">Careers</a>
+      <a href="#responsible">Responsible AI</a>
+      <a href="#learn">Learn</a>
+      <a class="btn btn-light btn-small go" href="#quiz">Try the quiz</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- 1. HERO -->
+<section class="hero" id="top">
+  <canvas class="hero-net" aria-hidden="true"></canvas>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <h1>AI is shaping their world. Every student should understand it.</h1>
+      <p class="lead">Learn what artificial intelligence is, how it helps people today, and how you can shape what it becomes next. Free, simple and made for every age.</p>
+      <div class="actions">
+        <a class="btn btn-primary go" href="#learn">Start learning</a>
+        <a class="btn btn-dark go" href="#future">See the future of AI</a>
+      </div>
+    </div>
+    <figure class="hero-photo hero-cutout">
+      <img src="images/students-ai-1400.webp" srcset="images/students-ai-700.webp 700w, images/students-ai-1400.webp 1400w" sizes="(max-width: 860px) 100vw, 55vw" width="1400" height="930" alt="Three smiling students, one holding a small robot and one holding a tablet" fetchpriority="high">
+      <div class="vision" aria-hidden="true">
+        <span class="vbox vbox-boy"><b>student · 98%</b></span>
+        <span class="vbox vbox-robot"><b>robot · 96%</b></span>
+        <span class="vbox vbox-tablet"><b>tablet · 94%</b></span>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<aside class="announce" aria-label="Featured">
+  <div class="wrap announce-row">
+    <svg class="announce-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg>
+    <div class="announce-text">
+      <strong><span class="announce-badge">New</span> The 2-minute "AI or not AI?" quiz game</strong>
+      <span>Eight everyday examples, with a plain explanation for every answer.</span>
+    </div>
+    <a class="btn btn-outline-dark btn-small go" href="#quiz">Take the quiz</a>
+  </div>
+</aside>
+
+<section class="logos" aria-label="AI tools and labs">
+  <p class="logos-title">AI tools and labs students hear about</p>
+  <div class="logos-marquee">
+    <div class="logos-track">
+      <ul><li><img src="logos/openai.svg" alt="" height="28" width="28"><span>ChatGPT</span></li><li><img src="logos/claude.svg" alt="" height="28" width="28"><span>Claude</span></li><li><img src="logos/gemini.svg" alt="" height="28" width="28"><span>Gemini</span></li><li><img src="logos/meta.svg" alt="" height="28" width="28"><span>Meta AI</span></li><li><img src="logos/github-copilot.svg" alt="" height="28" width="28"><span>GitHub Copilot</span></li><li class="wordmark"><img src="logos/nvidia.svg" alt="NVIDIA" height="22" width="115"></li><li><img src="logos/hugging-face.svg" alt="" height="28" width="28"><span>Hugging Face</span></li><li><img src="logos/mistral.svg" alt="" height="28" width="28"><span>Mistral AI</span></li><li><img src="logos/perplexity.svg" alt="" height="28" width="28"><span>Perplexity</span></li><li><img src="logos/deepseek.svg" alt="" height="28" width="28"><span>DeepSeek</span></li><li><img src="logos/grok.svg" alt="" height="28" width="28"><span>Grok</span></li><li><img src="logos/midjourney.svg" alt="" height="28" width="28"><span>Midjourney</span></li><li><img src="logos/stability-ai.svg" alt="" height="28" width="28"><span>Stability AI</span></li><li><img src="logos/elevenlabs.svg" alt="" height="28" width="28"><span>ElevenLabs</span></li><li><img src="logos/tensorflow.svg" alt="" height="28" width="28"><span>TensorFlow</span></li><li><img src="logos/pytorch.svg" alt="" height="28" width="28"><span>PyTorch</span></li></ul>
+      <ul aria-hidden="true"><li><img src="logos/openai.svg" alt="" height="28" width="28"><span>ChatGPT</span></li><li><img src="logos/claude.svg" alt="" height="28" width="28"><span>Claude</span></li><li><img src="logos/gemini.svg" alt="" height="28" width="28"><span>Gemini</span></li><li><img src="logos/meta.svg" alt="" height="28" width="28"><span>Meta AI</span></li><li><img src="logos/github-copilot.svg" alt="" height="28" width="28"><span>GitHub Copilot</span></li><li class="wordmark"><img src="logos/nvidia.svg" alt="" height="22" width="115"></li><li><img src="logos/hugging-face.svg" alt="" height="28" width="28"><span>Hugging Face</span></li><li><img src="logos/mistral.svg" alt="" height="28" width="28"><span>Mistral AI</span></li><li><img src="logos/perplexity.svg" alt="" height="28" width="28"><span>Perplexity</span></li><li><img src="logos/deepseek.svg" alt="" height="28" width="28"><span>DeepSeek</span></li><li><img src="logos/grok.svg" alt="" height="28" width="28"><span>Grok</span></li><li><img src="logos/midjourney.svg" alt="" height="28" width="28"><span>Midjourney</span></li><li><img src="logos/stability-ai.svg" alt="" height="28" width="28"><span>Stability AI</span></li><li><img src="logos/elevenlabs.svg" alt="" height="28" width="28"><span>ElevenLabs</span></li><li><img src="logos/tensorflow.svg" alt="" height="28" width="28"><span>TensorFlow</span></li><li><img src="logos/pytorch.svg" alt="" height="28" width="28"><span>PyTorch</span></li></ul>
+    </div>
+  </div>
+</section>
+
+<!-- INTRO + FEATURES -->
+<section class="section intro" id="intro">
+  <div class="wrap">
+    <div class="intro-head">
+      <h2 class="two-tone"><span>Understand AI.</span> Use it well. Shape what comes next.</h2>
+      <p class="lead dark">AI arrived in daily life before most schools decided what students should know about it. This guide closes that gap in plain language: how AI works, where it helps, where it goes wrong and where it is heading.</p>
+    </div>
+    <div class="features">
+      <a class="feature" href="#what" style="--c:#1a8fd8">
+        <span class="f-icon f-blue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h6v6H9zM9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg></span>
+        <h3>How AI works</h3><p>Data, patterns, predictions and feedback, explained with a hands-on demo.</p><span class="f-link">Explore the basics</span>
+      </a>
+      <a class="feature" href="#benefits" style="--c:#23a045">
+        <span class="f-icon f-green" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg></span>
+        <h3>Where it helps</h3><p>Health, schools, farms, climate, accessibility, science and more.</p><span class="f-link">See the benefits</span>
+      </a>
+      <a class="feature" href="#future" style="--c:#4b3fd8">
+        <span class="f-icon f-violet" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c4-1 7-4 8-8l3-3a3 3 0 0 0-4-4l-3 3C5 8 2 11 1 15"/><path d="M14 10l-4 4M5 19l-2 2"/></svg></span>
+        <h3>What comes next</h3><p>The next few years, the 2030s and the big open questions.</p><span class="f-link">Look ahead</span>
+      </a>
+      <a class="feature" href="#responsible" style="--c:#e0601a">
+        <span class="f-icon f-orange" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
+        <h3>Using it well</h3><p>Bias, privacy, deepfakes and safety, with what each of us can do.</p><span class="f-link">Use AI responsibly</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- 2. WHAT IS AI -->
+<section class="section tint" id="what">
+  <div class="wrap split">
+    <div>
+      <h2>What is AI?</h2>
+      <p class="lead dark">Artificial intelligence is software that learns from examples instead of following only fixed rules. Show it enough photos of cats and it learns to spot a cat it has never seen.</p>
+      <p>A normal program is a recipe: a person writes every step. An AI system is closer to a student. It studies lots of examples, finds patterns, makes guesses, and gets better when it is told it was wrong.</p>
+      <h3 class="small-h">Three kinds of AI people talk about</h3>
+      <dl class="kinds">
+        <div><dt>Narrow AI</dt><dd>Does one job well: filtering spam, recognising faces, recommending songs. Almost all AI today is narrow.</dd></div>
+        <div><dt>Generative AI</dt><dd>Creates new text, images, music or code from a request, like chat assistants and image makers.</dd></div>
+        <div><dt>General AI</dt><dd>A system as flexible as a person across almost any task. It does not exist yet, and experts disagree on when or whether it will.</dd></div>
+      </dl>
+    </div>
+
+    <div class="learn-demo" aria-labelledby="demo-title">
+      <div class="demo-top">
+        <h3 id="demo-title">How a machine learns</h3>
+        <span class="demo-count">Step 1 of 4</span>
+      </div>
+      <div class="stepper" role="tablist" aria-label="Machine learning steps">
+        <button type="button" role="tab" aria-selected="true" aria-controls="step-panel"><span class="num">1</span><span class="lbl">Data</span></button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="step-panel"><span class="num">2</span><span class="lbl">Patterns</span></button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="step-panel"><span class="num">3</span><span class="lbl">Prediction</span></button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="step-panel"><span class="num">4</span><span class="lbl">Feedback</span></button>
+      </div>
+      <div id="step-panel" class="step-panel" role="tabpanel" aria-live="polite">
+        <div class="stage" aria-hidden="true"></div>
+        <h4 class="step-title"></h4>
+        <p class="step-text"></p>
+      </div>
+      <div class="demo-nav">
+        <button type="button" class="btn btn-outline btn-small prev-step">Back</button>
+        <button type="button" class="btn btn-primary btn-small next-step go">Next step</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. BENEFITS EXPLORER -->
+<section class="section" id="benefits">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>How AI helps the world</h2>
+      <p class="lead dark">Choose an area to see what AI already does there and what it could do next.</p>
+    </div>
+    <div class="explorer">
+      <div class="sector-list" role="tablist" aria-label="Areas where AI helps"></div>
+      <article class="sector-panel" role="tabpanel" id="sector-panel" tabindex="0" aria-live="polite"></article>
+    </div>
+  </div>
+</section>
+
+<!-- 4. AI IN YOUR DAY -->
+<section class="section tint" id="everyday">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>You already use AI every day</h2>
+      <p class="lead dark">Most AI is quiet. It works in the background of apps you open without thinking.</p>
+    </div>
+    <ol class="day">
+      <li><span class="time">7:00</span><h3>Weather check</h3><p>Forecasts blend physics models with machine learning trained on decades of weather data.</p></li>
+      <li><span class="time">7:30</span><h3>Phone unlock</h3><p>Face or fingerprint unlock uses AI to match you, even with new glasses or a haircut.</p></li>
+      <li><span class="time">8:00</span><h3>Route to school</h3><p>Map apps predict traffic and suggest a faster way before the jam builds.</p></li>
+      <li><span class="time">11:00</span><h3>Typing help</h3><p>Autocorrect, spell-check and next-word suggestions learn from how people write.</p></li>
+      <li><span class="time">15:00</span><h3>Translation</h3><p>Point a camera at a sign in another language and read it in yours.</p></li>
+      <li><span class="time">18:00</span><h3>Recommendations</h3><p>Videos, songs and shops guess what you might like next from what you chose before.</p></li>
+      <li><span class="time">20:00</span><h3>Safe inbox</h3><p>Spam and scam filters catch most junk mail before you ever see it.</p></li>
+      <li><span class="time">21:00</span><h3>Photo search</h3><p>Type "beach" and your gallery finds beach photos you never labelled.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 5. HISTORY TIMELINE -->
+<section class="section navy" id="history">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>How we got here</h2>
+      <p class="lead">AI is not new. It took more than seventy years of ideas, setbacks and breakthroughs.</p>
+    </div>
+    <ol class="timeline">
+      <li><div class="tl-card"><div class="tl-top"><span class="tl-year">1950</span><span class="tl-ic" aria-hidden="true">🧠</span></div><h3>Can machines think?</h3><p>Alan Turing asks "Can machines think?" and proposes a test for machine intelligence.</p></div></li>
+      <li><div class="tl-card"><div class="tl-top"><span class="tl-year">1956</span><span class="tl-ic" aria-hidden="true">🏷️</span></div><h3>AI gets its name</h3><p>The term "artificial intelligence" is coined at a summer workshop at Dartmouth College.</p></div></li>
+      <li><div class="tl-card"><div class="tl-top"><span class="tl-year">1970s–80s</span><span class="tl-ic" aria-hidden="true">❄️</span></div><h3>The AI winter</h3><p>Early hopes outrun the computers of the day. Funding dries up in what is called an "AI winter".</p></div></li>
+      <li><div class="tl-card"><div class="tl-top"><span class="tl-year">1997</span><span class="tl-ic" aria-hidden="true">♟️</span></div><h3>Deep Blue wins at chess</h3><p>IBM's Deep Blue beats world chess champion Garry Kasparov.</p></div></li>
+      <li><div class="tl-card"><div class="tl-top"><span class="tl-year">2012</span><span class="tl-ic" aria-hidden="true">🖼️</span></div><h3>Deep learning takes off</h3><p>Deep learning wins a major image-recognition contest by a wide margin and changes the field.</p></div></li>
+      <li><div class="tl-card"><div class="tl-top"><span class="tl-year">2016</span><span class="tl-ic" aria-hidden="true">⚫</span></div><h3>AlphaGo wins at Go</h3><p>DeepMind's AlphaGo beats top player Lee Sedol at Go, a game long thought too hard for computers.</p></div></li>
+      <li><div class="tl-card"><div class="tl-top"><span class="tl-year">2020</span><span class="tl-ic" aria-hidden="true">🧬</span></div><h3>AlphaFold solves proteins</h3><p>AlphaFold predicts protein shapes with high accuracy, solving a 50-year-old puzzle in biology.</p></div></li>
+      <li><div class="tl-card"><div class="tl-top"><span class="tl-year">2022 onward</span><span class="tl-ic" aria-hidden="true">💬</span></div><h3>AI for everyone</h3><p>Chat assistants and image generators reach hundreds of millions of people. AI becomes an everyday tool.</p></div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 6. THE FUTURE -->
+<section class="section video-band" id="future">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>The future of AI</h2>
+      <p class="lead dark">Nobody knows the future for sure. These are possibilities that researchers, governments and companies are working on and debating now.</p>
+    </div>
+    <div class="horizons">
+      <article>
+        <h3>The next few years</h3>
+        <ul>
+          <li>AI assistants built into phones, laptops, cars and classrooms.</li>
+          <li>Personal tutors that explain a topic a new way when you are stuck.</li>
+          <li>AI "co-workers" that draft, summarise, code and check work alongside people.</li>
+          <li>Better tools for people with disabilities: live captions, image descriptions, voice control.</li>
+          <li>New laws on AI safety, privacy and labelling of AI-made content.</li>
+        </ul>
+      </article>
+      <article>
+        <h3>The 2030s</h3>
+        <ul>
+          <li>Faster science: AI suggesting new medicines, materials and batteries for people to test.</li>
+          <li>Medicine tailored to each patient's genes and history.</li>
+          <li>Smarter power grids and climate models that help cut waste and plan for extreme weather.</li>
+          <li>Robots helping on farms, in warehouses, in disaster zones and with elder care.</li>
+          <li>Self-driving transport becoming common in more cities.</li>
+        </ul>
+      </article>
+      <article>
+        <h3>Further ahead</h3>
+        <ul>
+          <li>AI that can reason and plan across many subjects, closer to general intelligence.</li>
+          <li>Big open questions: who controls powerful AI, and how do we make sure it stays safe and fair?</li>
+          <li>How work and education change when machines can do much more.</li>
+          <li>How every country, not just rich ones, shares in the benefits.</li>
+        </ul>
+      </article>
+    </div>
+    <p class="note">The young people learning about AI today will be the ones who decide many of these questions.</p>
+  </div>
+</section>
+
+<!-- 7. CAREERS AND SKILLS -->
+<section class="section band" id="careers">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Careers and skills for an AI world</h2>
+      <p class="lead dark">AI will change many jobs and create new ones. The best preparation is a mix of human skills and technical understanding.</p>
+    </div>
+
+    <div class="careers-sub">
+      <h3>Jobs that are growing with AI</h3>
+      <ul class="job-legend" aria-label="Job groups"><li class="lg-tech">Technical</li><li class="lg-people">People and policy</li><li class="lg-field">Field expert</li></ul>
+    </div>
+    <ul class="jobs">
+        <li class="job job-tech"><span class="job-ic" aria-hidden="true">🤖</span><div><h4>Machine learning engineer</h4><p>Builds and trains the models behind AI tools.</p><span class="job-tag">Technical</span></div></li>
+        <li class="job job-tech"><span class="job-ic" aria-hidden="true">📈</span><div><h4>Data scientist</h4><p>Finds patterns in data to answer real questions.</p><span class="job-tag">Technical</span></div></li>
+        <li class="job job-tech"><span class="job-ic" aria-hidden="true">🦾</span><div><h4>Robotics engineer</h4><p>Designs machines that sense and act in the world.</p><span class="job-tag">Technical</span></div></li>
+        <li class="job job-tech"><span class="job-ic" aria-hidden="true">🛡️</span><div><h4>Cybersecurity analyst</h4><p>Protects systems and people from online attacks.</p><span class="job-tag">Technical</span></div></li>
+        <li class="job job-people"><span class="job-ic" aria-hidden="true">🔬</span><div><h4>AI safety researcher</h4><p>Works on making AI systems reliable and safe.</p><span class="job-tag">People and policy</span></div></li>
+        <li class="job job-people"><span class="job-ic" aria-hidden="true">⚖️</span><div><h4>AI ethics and policy advisor</h4><p>Helps set fair rules for how AI is used.</p><span class="job-tag">People and policy</span></div></li>
+        <li class="job job-people"><span class="job-ic" aria-hidden="true">✏️</span><div><h4>Product designer for AI tools</h4><p>Makes AI tools clear and easy to use.</p><span class="job-tag">People and policy</span></div></li>
+        <li class="job job-people"><span class="job-ic" aria-hidden="true">🎓</span><div><h4>AI literacy teacher and trainer</h4><p>Helps people understand and use AI well.</p><span class="job-tag">People and policy</span></div></li>
+        <li class="job job-field"><span class="job-ic" aria-hidden="true">🩺</span><div><h4>Health data specialist</h4><p>Uses data to improve care and spot disease early.</p><span class="job-tag">Field expert</span></div></li>
+        <li class="job job-field"><span class="job-ic" aria-hidden="true">🌍</span><div><h4>Climate data analyst</h4><p>Tracks and predicts changes to the planet.</p><span class="job-tag">Field expert</span></div></li>
+    </ul>
+
+    <div class="every-job">
+      <span class="every-ic" aria-hidden="true">🌐</span>
+      <p><strong>Almost every other job will use AI tools too</strong>, from doctor and farmer to lawyer and artist. Knowing how to work with them well is becoming a basic skill.</p>
+    </div>
+
+    <div class="careers-sub">
+      <h3>Skills worth building now</h3>
+    </div>
+    <ol class="skills-grid">
+        <li class="skill skill-human"><div class="skill-top"><span class="skill-ic" aria-hidden="true">🧐</span><span class="skill-n" aria-hidden="true">01</span></div><h4>Critical thinking</h4><p>Question answers, check sources, spot mistakes.</p><span class="skill-tag">Human skill</span></li>
+        <li class="skill skill-human"><div class="skill-top"><span class="skill-ic" aria-hidden="true">💡</span><span class="skill-n" aria-hidden="true">02</span></div><h4>Creativity</h4><p>Come up with ideas AI would not suggest on its own.</p><span class="skill-tag">Human skill</span></li>
+        <li class="skill skill-tech"><div class="skill-top"><span class="skill-ic" aria-hidden="true">💻</span><span class="skill-n" aria-hidden="true">03</span></div><h4>Coding and computational thinking</h4><p>Break problems into steps a computer can follow.</p><span class="skill-tag">Technical skill</span></li>
+        <li class="skill skill-tech"><div class="skill-top"><span class="skill-ic" aria-hidden="true">📊</span><span class="skill-n" aria-hidden="true">04</span></div><h4>Data literacy</h4><p>Read charts, understand samples and know when data is misleading.</p><span class="skill-tag">Technical skill</span></li>
+        <li class="skill skill-both"><div class="skill-top"><span class="skill-ic" aria-hidden="true">💬</span><span class="skill-n" aria-hidden="true">05</span></div><h4>Working with AI</h4><p>Ask clear questions, give context and improve results.</p><span class="skill-tag">Human + technical</span></li>
+        <li class="skill skill-human"><div class="skill-top"><span class="skill-ic" aria-hidden="true">🧭</span><span class="skill-n" aria-hidden="true">06</span></div><h4>Ethics</h4><p>Ask who benefits, who could be harmed and what is fair.</p><span class="skill-tag">Human skill</span></li>
+        <li class="skill skill-human"><div class="skill-top"><span class="skill-ic" aria-hidden="true">🗣️</span><span class="skill-n" aria-hidden="true">07</span></div><h4>Communication and teamwork</h4><p>Explain ideas and work with people unlike you.</p><span class="skill-tag">Human skill</span></li>
+        <li class="skill skill-cta"><a href="#learn"><span class="skill-ic" aria-hidden="true">🚀</span><h4>Start building them</h4><p>Pick a learning path for your age and stage.</p><span class="f-link">Find your path</span></a></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 8. RESPONSIBLE AI -->
+<section class="section" id="responsible">
+  <div class="wrap split">
+    <div>
+      <h2>Using AI responsibly</h2>
+      <p class="lead dark">AI is powerful, and power can be misused. Understanding the risks is part of understanding AI.</p>
+    </div>
+    <div class="accordion">
+      <details open>
+        <summary>Bias and fairness</summary>
+        <p>AI learns from data made by people, so it can copy their unfair patterns. A hiring tool trained on past hires might favour one group. <strong>What helps:</strong> diverse data, testing for unfair results, and people reviewing big decisions.</p>
+      </details>
+      <details>
+        <summary>Made-up answers</summary>
+        <p>Chat assistants can state wrong facts confidently. This is often called "hallucination". <strong>What helps:</strong> check important facts with trusted sources and ask the AI where its information came from.</p>
+      </details>
+      <details>
+        <summary>Privacy</summary>
+        <p>AI systems often run on personal data. <strong>What helps:</strong> share less, read what an app collects, and never paste passwords, ID numbers or private photos into AI tools.</p>
+      </details>
+      <details>
+        <summary>Fake images, voices and video</summary>
+        <p>"Deepfakes" can make anyone appear to say or do anything. <strong>What helps:</strong> pause before sharing, look for the original source, and support labelling of AI-made content.</p>
+      </details>
+      <details>
+        <summary>Jobs and inequality</summary>
+        <p>Some tasks will be automated, and the gains may not be shared fairly. <strong>What helps:</strong> training and education for everyone, and policies that spread the benefits.</p>
+      </details>
+      <details>
+        <summary>Safety and control</summary>
+        <p>As AI gets more capable, making sure it does what people intend becomes more important. <strong>What helps:</strong> safety research, independent testing and international agreements.</p>
+      </details>
+      <details>
+        <summary>Energy and the environment</summary>
+        <p>Training and running large AI models uses a lot of electricity and water. <strong>What helps:</strong> efficient models, clean energy for data centres and using AI where it is truly useful.</p>
+      </details>
+      <details>
+        <summary>Learning honestly</summary>
+        <p>AI can do homework for you, but then you do not learn. <strong>What helps:</strong> use AI to explain and quiz you, follow your school's rules, and say when you used it.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- 9. QUIZ -->
+<section class="section quiz-band" id="quiz">
+  <div class="wrap quiz-wrap">
+    <div class="section-head">
+      <h2>Quick quiz: AI or not AI?</h2>
+      <p class="lead dark">Eight everyday things. Decide whether each one uses AI, then see why.</p>
+      <ul class="game-rules">
+        <li><span aria-hidden="true">⭐</span> 100 points for each right answer</li>
+        <li><span aria-hidden="true">🔥</span> Bonus points for answers in a row</li>
+        <li><span aria-hidden="true">⌨️</span> Keyboard: Tab into the game, then press <kbd>A</kbd> for Uses AI or <kbd>N</kbd> for Not AI</li>
+      </ul>
+    </div>
+    <div class="game" id="game">
+      <div class="game-hud">
+        <span class="hud-level">Round <b class="hud-round">1</b>/8</span>
+        <span class="hud-streak" title="Answers in a row"><span aria-hidden="true">🔥</span> <b class="hud-streak-n">0</b><span class="sr-only"> in a row</span></span>
+        <span class="hud-score"><span aria-hidden="true">⭐</span> <b class="hud-points">0</b> pts</span>
+      </div>
+      <ol class="game-track" aria-label="Progress"></ol>
+      <div class="game-play">
+        <div class="game-card">
+          <span class="game-emoji" aria-hidden="true"></span>
+          <p class="game-ask">Does this use AI?</p>
+          <p class="game-q" aria-live="polite"></p>
+          <span class="game-float" aria-hidden="true"></span>
+        </div>
+        <div class="game-choices">
+          <button type="button" class="choice choice-ai" data-answer="yes"><span class="ch-ic" aria-hidden="true">🤖</span><span class="ch-txt">Uses AI</span><kbd aria-hidden="true">A</kbd></button>
+          <button type="button" class="choice choice-no" data-answer="no"><span class="ch-ic" aria-hidden="true">⚙️</span><span class="ch-txt">Not AI</span><kbd aria-hidden="true">N</kbd></button>
+        </div>
+        <div class="game-result" aria-live="polite" hidden>
+          <p class="res-head"></p>
+          <p class="res-why"></p>
+          <button type="button" class="btn btn-primary btn-small game-next go">Next round</button>
+        </div>
+      </div>
+      <div class="game-end" hidden>
+        <div class="end-trophy" aria-hidden="true">🏆</div>
+        <p class="end-stars" aria-hidden="true"></p>
+        <h3 class="end-rank"></h3>
+        <p class="end-msg"></p>
+        <dl class="end-stats">
+          <div><dt>Correct</dt><dd class="st-correct"></dd></div>
+          <div><dt>Best streak</dt><dd class="st-streak"></dd></div>
+          <div><dt>Points</dt><dd class="st-points"></dd></div>
+          <div><dt>Your best</dt><dd class="st-best"></dd></div>
+        </dl>
+        <button type="button" class="btn btn-primary game-again go">Play again</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 10. LEARNING PATHS -->
+<section class="section" id="learn">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Find your learning path</h2>
+      <p class="lead dark">Sample paths for every age. Start with the topics on this page, then go further.</p>
+    </div>
+    <div class="paths">
+      <article class="path">
+        <img src="images/child-smiling-700.webp" width="700" height="467" loading="lazy" decoding="async" alt="A smiling young child with curly hair in a sunny classroom">
+        <div class="path-body">
+          <h3>Ages 5–10: Curious explorers</h3>
+          <ul><li>What is a robot? What is AI?</li><li>Sorting games: how machines learn from examples</li><li>Spot the AI in your home</li><li>Being kind and safe online</li></ul>
+          <a class="text-link" href="#everyday">Start with AI in your day</a>
+        </div>
+      </article>
+      <article class="path">
+        <img src="images/girl-reading-700.webp" width="700" height="467" loading="lazy" decoding="async" alt="A girl reading a book at a classroom desk with a globe beside her">
+        <div class="path-body">
+          <h3>Ages 11–14: Young builders</h3>
+          <ul><li>How machine learning works</li><li>Train a simple image classifier</li><li>Block coding with AI projects</li><li>Bias: why data matters</li></ul>
+          <a class="text-link" href="#what">Start with What is AI</a>
+        </div>
+      </article>
+      <article class="path">
+        <img src="images/kids-robots-700.webp" width="700" height="500" loading="lazy" decoding="async" alt="Two children working with small programmable robots and a laptop">
+        <div class="path-body">
+          <h3>Ages 15–18: Future makers</h3>
+          <ul><li>Python and data basics</li><li>Neural networks explained</li><li>Robotics and sensors</li><li>AI ethics debates and careers</li></ul>
+          <a class="text-link" href="#careers">Start with careers and skills</a>
+        </div>
+      </article>
+      <article class="path path-plain">
+        <div class="path-body">
+          <h3>Teachers and parents</h3>
+          <ul><li>Explaining AI in plain words</li><li>Classroom rules for AI tools</li><li>Spotting AI-made content</li><li>Keeping children's data safe</li></ul>
+          <a class="text-link" href="#responsible">Start with responsible AI</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 11. FAQ -->
+<section class="section tint" id="faq">
+  <div class="wrap narrow">
+    <h2>Common questions</h2>
+    <div class="accordion">
+      <details><summary>Does AI think or feel like a person?</summary><p>Today's AI finds patterns in data and predicts what comes next. It can sound human, but scientists do not consider today's systems to have feelings or understanding the way people do.</p></details>
+      <details><summary>Do I need to be good at maths to learn AI?</summary><p>No. Anyone can learn what AI is and how to use it well. Building AI systems uses more maths and coding, and you can grow those skills step by step.</p></details>
+      <details><summary>At what age should children learn about AI?</summary><p>Simple ideas like "computers learn from examples" can start in primary school. Coding and ethics can follow in middle and high school.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- 12. CLOSING -->
+<section class="closing">
+  <div class="wrap closing-inner">
+    <h2>The future of AI is still being written. Learn enough to help write it.</h2>
+    <div class="actions">
+      <a class="btn btn-light go" href="#learn">Choose a learning path</a>
+      <a class="btn btn-dark go" href="#quiz">Take the quiz</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div>
+      <a class="brand brand-footer" href="#top"><img src="brand/logo.svg" width="267" height="72" alt="Future Skills Academy" loading="lazy"></a>
+      <p>A free, plain-language guide to artificial intelligence for students, families and teachers.</p>
+    </div>
+    <nav aria-label="Learn"><h3>Learn</h3><a href="#what">What is AI</a><a href="#everyday">AI in your day</a><a href="#history">History</a><a href="#quiz">Quiz</a></nav>
+    <nav aria-label="Explore"><h3>Explore</h3><a href="#benefits">Benefits</a><a href="#future">The future</a><a href="#careers">Careers</a><a href="#responsible">Responsible AI</a></nav>
+  </div>
+  <p class="wrap fine">Product names and logos belong to their owners and are shown for reference only. No endorsement is implied.</p>
+</footer>
+</body>
+</html>
