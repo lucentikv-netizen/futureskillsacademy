@@ -496,3 +496,9 @@ svg.i { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width:
   mask-composite: intersect; }
 .film-video:not([controls]) { cursor: pointer; }
 .film-frame:has(.film-video:focus-visible) { outline: 3px solid #8f8dff; outline-offset: 4px; border-radius: 6px; }
+
+/* Touch screens of any width (tablets too): comfortable tap targets */
+@media (max-width: 1024px), (pointer: coarse) {
+  .text-link { display: inline-flex; align-items: center; min-height: 44px; }
+  .site-footer nav a { padding: .65rem 0; }
+}
