@@ -57,66 +57,6 @@
     });
   }
 
-  /* How a machine learns: four steps, each with its own picture */
-  const ico = n => `<svg class="i" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-${n}"/></svg>`;
-  const C = ico("cat"), D = ico("dog");
-  const chip = (e, label, i) => `<div class="chip ${label}" style="--d:${i * 45}ms"><span class="em">${e}</span><span class="tag">${label}</span></div>`;
-  const row = (e, guess, conf, state, i) => `<div class="pred ${state}" style="--d:${i * 90}ms">
-      <span class="em">${e}</span>
-      <span class="guess ${guess}">${guess}</span>
-      <span class="bar"><i style="--w:${conf}%"></i></span>
-      <span class="conf">${conf}%</span>
-      <span class="mark">${state === "wrong" ? "✕" : state === "fixed" ? "✓ fixed" : "✓"}</span>
-    </div>`;
-  const stepData = [
-    { title: "Collect labelled examples",
-      text: "We show the computer thousands of photos, each with a label a person added: this is a cat, this is a dog.",
-      stage: () => `<div class="samples">${[C,D,C,C,D,D,C,D].map((e, i) => chip(e, e === C ? "cat" : "dog", i)).join("")}</div>` },
-    { title: "Find the patterns",
-      text: "The computer finds features that tend to go together. Nobody wrote those rules; it found them in the examples.",
-      stage: () => `<div class="clusters">
-        <div class="cluster cat" style="--d:0ms"><div class="cl-em">${C.repeat(4)}</div><p>Cats</p><ul><li>pointy ears</li><li>whiskers</li><li>small nose</li></ul></div>
-        <div class="cluster dog" style="--d:120ms"><div class="cl-em">${D.repeat(4)}</div><p>Dogs</p><ul><li>longer snout</li><li>floppy ears</li><li>bigger nose</li></ul></div>
-      </div>` },
-    { title: "Make predictions",
-      text: "Now it sees new photos it has never seen and makes a guess with a confidence score. Most are right, but one dog was called a cat.",
-      stage: () => `<div class="preds">${row(C,"cat",96,"ok",0)}${row(D,"dog",91,"ok",1)}${row(D,"cat",58,"wrong",2)}${row(C,"cat",88,"ok",3)}</div>
-        <p class="score">Correct: <b>3 of 4</b></p>` },
-    { title: "Learn from mistakes",
-      text: "We tell it about the mistake and it adjusts its patterns a little. Repeat this millions of times and it becomes very accurate. That is machine learning.",
-      stage: () => `<div class="preds">${row(C,"cat",97,"ok",0)}${row(D,"dog",93,"ok",1)}${row(D,"dog",89,"fixed",2)}${row(C,"cat",90,"ok",3)}</div>
-        <p class="score up">Correct: <b>4 of 4</b> after the update</p>` }
-  ];
-  const stepBtns = $$(".stepper button");
-  const stage = $(".stage");
-  const stepTitle = $(".step-title");
-  const stepText = $(".step-text");
-  const stepCount = $(".demo-count");
-  const prevBtn = $(".prev-step"), nextBtn = $(".next-step");
-  let step = 0;
-  function showStep(n) {
-    step = n;
-    stepBtns.forEach((b, i) => {
-      b.setAttribute("aria-selected", String(i === n));
-      b.tabIndex = i === n ? 0 : -1;
-      b.classList.toggle("done", i < n);
-    });
-    $(".stepper").style.setProperty("--progress", n / (stepBtns.length - 1));
-    const d = stepData[n];
-    stage.innerHTML = d.stage();
-    stage.dataset.step = n;
-    stepTitle.textContent = d.title;
-    stepText.textContent = d.text;
-    stepCount.textContent = `Step ${n + 1} of ${stepData.length}`;
-    prevBtn.disabled = n === 0;
-    nextBtn.textContent = n === stepData.length - 1 ? "Start again" : "Next step";
-  }
-  stepBtns.forEach((b, i) => b.addEventListener("click", () => showStep(i)));
-  arrowNav($(".stepper"), showStep);
-  nextBtn.addEventListener("click", () => showStep((step + 1) % stepData.length));
-  prevBtn.addEventListener("click", () => { if (step > 0) showStep(step - 1); });
-  showStep(0);
-
   /* Benefits explorer */
   const icon = p => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${p}</svg>`;
   const sectors = [
@@ -267,121 +207,6 @@
   showSector(0);
   syncAuto();
 
-  /* Quiz game: AI or not AI? */
-  const questions = [
-    ["calc", "A calculator adding two numbers", false, "A calculator follows fixed rules written by people. It never learns."],
-    ["music", "A music app suggesting songs you might like", true, "It learns from what you and millions of others listen to."],
-    ["clock", "A timer that turns on a light at 7 pm", false, "It just follows one rule: at 7 pm, switch on."],
-    ["phone", "Unlocking your phone with your face", true, "It learned to recognise faces from huge numbers of examples."],
-    ["mail", "Your email moving scam messages to spam", true, "Spam filters learn from millions of messages people marked as junk."],
-    ["microwave", "The popcorn button on a microwave", false, "It runs a preset time and power level. No learning involved."],
-    ["mic", "A voice assistant answering a spoken question", true, "It uses AI to turn speech into text, understand it and reply."],
-    ["sheet", "A spreadsheet adding up a column of numbers", false, "That is a simple formula. Useful, but not AI."]
-  ];
-  const game = $("#game");
-  const g = sel => game.querySelector(sel);
-  const track = g(".game-track"), play = g(".game-play"), end = g(".game-end");
-  const card = g(".game-card"), emoji = g(".game-emoji"), qText = g(".game-q"), floatPts = g(".game-float");
-  const choices = [...game.querySelectorAll(".choice")];
-  const result = g(".game-result"), resHead = g(".res-head"), resWhy = g(".res-why"), gNext = g(".game-next");
-  const hudRound = g(".hud-round"), hudPoints = g(".hud-points"), hudStreak = g(".hud-streak-n"), hudStreakBox = g(".hud-streak");
-  let qi = 0, points = 0, correct = 0, streak = 0, bestStreak = 0, answered = false;
-  let best = 0;
-  try { best = Number(localStorage.getItem("fsa-quiz-best")) || 0; } catch (e) {}
-
-  track.innerHTML = questions.map((_, i) => `<li><span class="sr-only">Round ${i + 1}</span></li>`).join("");
-  const dots = [...track.children];
-
-  function countTo(el, to) {
-    const from = Number(el.textContent) || 0;
-    if (reduceMotion || from === to) { el.textContent = to; return; }
-    const t0 = performance.now(), dur = 500;
-    (function tick(t) {
-      const k = Math.min(1, (t - t0) / dur);
-      el.textContent = Math.round(from + (to - from) * (1 - Math.pow(1 - k, 3)));
-      if (k < 1) requestAnimationFrame(tick);
-    })(t0);
-  }
-  function replay(el, cls) { el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }
-
-  function showRound() {
-    const [em, text] = questions[qi];
-    answered = false;
-    emoji.innerHTML = ico(em);
-    qText.textContent = text;
-    hudRound.textContent = qi + 1;
-    dots.forEach((d, i) => d.classList.toggle("now", i === qi));
-    card.classList.remove("good", "bad");
-    choices.forEach(c => { c.disabled = false; c.classList.remove("picked", "right"); });
-    result.hidden = true;
-    if (!reduceMotion) replay(card, "enter");
-  }
-
-  function answer(saysAI) {
-    if (answered) return;
-    answered = true;
-    const [, , isAI, why] = questions[qi];
-    const right = saysAI === isAI;
-    let gained = 0;
-    if (right) { correct++; streak++; bestStreak = Math.max(bestStreak, streak); gained = 100 + (streak - 1) * 25; points += gained; }
-    else streak = 0;
-    choices.forEach(c => {
-      c.disabled = true;
-      if ((c.dataset.answer === "yes") === saysAI) c.classList.add("picked");
-      if ((c.dataset.answer === "yes") === isAI) c.classList.add("right");
-    });
-    dots[qi].classList.add(right ? "ok" : "no");
-    card.classList.add(right ? "good" : "bad");
-    if (!reduceMotion) replay(card, right ? "pop" : "shake");
-    countTo(hudPoints, points);
-    hudStreak.textContent = streak;
-    hudStreakBox.classList.toggle("hot", streak >= 2);
-    if (right && !reduceMotion) { floatPts.textContent = `+${gained}`; replay(floatPts, "show"); }
-    resHead.innerHTML = right
-      ? `<span class="tag-ok">Correct!</span> +${gained} points${streak >= 2 ? ` · ${streak} in a row` : ""}`
-      : `<span class="tag-no">Not quite.</span> ${isAI ? "This uses AI." : "This is not AI."}`;
-    resWhy.textContent = why;
-    gNext.textContent = qi === questions.length - 1 ? "See results" : "Next round";
-    result.hidden = false;
-    gNext.focus({ preventScroll: true });
-  }
-
-  function finish() {
-    play.hidden = true; end.hidden = false;
-    const stars = correct >= 8 ? 3 : correct >= 6 ? 2 : correct >= 4 ? 1 : 0;
-    const newBest = points > best;
-    if (newBest) { best = points; try { localStorage.setItem("fsa-quiz-best", String(best)); } catch (e) {} }
-    g(".end-stars").innerHTML = [0, 1, 2].map(i => `<span class="${i < stars ? "on" : ""}">★</span>`).join("");
-    g(".end-rank").textContent = ["AI Explorer", "AI Apprentice", "AI Spotter", "AI Detective"][stars];
-    g(".end-msg").textContent = stars === 3 ? "Perfect round. You can spot AI anywhere."
-      : stars === 2 ? "Great work. Key idea: AI learns from data, normal programs follow fixed rules."
-      : "Good start. Remember: if it learns from examples, it is probably AI.";
-    g(".st-correct").textContent = `${correct}/${questions.length}`;
-    g(".st-streak").textContent = bestStreak;
-    g(".st-points").textContent = points;
-    g(".st-best").textContent = newBest ? `${best} · new!` : best;
-    g(".game-again").focus({ preventScroll: true });
-  }
-
-  function restart() {
-    qi = 0; points = 0; correct = 0; streak = 0; bestStreak = 0;
-    hudPoints.textContent = 0; hudStreak.textContent = 0; hudStreakBox.classList.remove("hot");
-    dots.forEach(d => d.classList.remove("ok", "no"));
-    end.hidden = true; play.hidden = false;
-    showRound();
-    choices[0].focus({ preventScroll: true });
-  }
-
-  choices.forEach(c => c.addEventListener("click", () => answer(c.dataset.answer === "yes")));
-  gNext.addEventListener("click", () => { qi++; if (qi >= questions.length) finish(); else { showRound(); choices[0].focus({ preventScroll: true }); } });
-  g(".game-again").addEventListener("click", restart);
-  document.addEventListener("keydown", e => {
-    if (!game.contains(document.activeElement) || play.hidden || answered || e.ctrlKey || e.metaKey || e.altKey) return;
-    const k = e.key.toLowerCase();
-    if (k === "a") answer(true); else if (k === "n") answer(false);
-  });
-  showRound();
-
   /* Neural-network background in the hero: pauses off-screen, lighter on phones, still frame for reduced motion */
   const canvas = $(".hero-net");
   if (canvas && canvas.getContext) {
@@ -477,30 +302,6 @@
     $$("main h2").forEach(h => { if (!h.children.length) hObs.observe(h); });
   }
 
-  /* Timeline: the centre line fills and each milestone lights up as the line reaches it */
-  const tl = $(".timeline");
-  if (tl && !reduceMotion) {
-    const wrap = document.createElement("div");
-    wrap.className = "timeline-wrap";
-    const bar = document.createElement("div");
-    bar.className = "timeline-progress";
-    bar.setAttribute("aria-hidden", "true");
-    tl.before(wrap); wrap.append(bar, tl);
-    tl.classList.add("js-progress");
-    const items = $$("li", tl);
-    let ticking = false;
-    const update = () => {
-      ticking = false;
-      const r = tl.getBoundingClientRect();
-      const p = Math.min(1, Math.max(0, (innerHeight * 0.62 - r.top) / r.height));
-      bar.style.setProperty("--p", p.toFixed(4));
-      items.forEach(li => li.classList.toggle("lit", (li.getBoundingClientRect().top - r.top + 30) / r.height <= p));
-    };
-    addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
-    addEventListener("resize", update);
-    update();
-  }
-
   /* Current section in nav */
   const navLinks = $$('.site-nav a[href^="#"]:not(.btn)');
   const watched = navLinks.map(a => $(a.getAttribute("href"))).filter(Boolean);
@@ -516,7 +317,7 @@
 
     /* Gentle reveal on scroll */
     if (!reduceMotion) {
-      const items = $$(".section-head, .intro-head, .feature, .day li, .horizons article, .path, .job, .skill, .every-job, .kinds div");
+      const items = $$(".section-head, .horizons article, .path, .job, .skill, .every-job");
       items.forEach(el => el.classList.add("reveal"));
       const revObs = new IntersectionObserver(entries => entries.forEach(en => {
         if (en.isIntersecting) { en.target.classList.add("in"); revObs.unobserve(en.target); }
