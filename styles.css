@@ -65,7 +65,7 @@ main[tabindex="-1"]:focus, section[tabindex="-1"]:focus { outline: none; }
 .hero-net { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; opacity: .55; }
 .hero-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
 .hero h1 { color: #fff; }
-.lead { font-size: clamp(1.08rem, 1.5vw, 1.22rem); line-height: 1.6; color: var(--muted); max-width: 36em; }
+.lead { font-size: clamp(.97rem, .35vw + .9rem, 1.07rem); line-height: 1.6; color: var(--muted); max-width: 38em; }
 .hero .lead { color: #17123d; }
 .actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.9rem; }
 .hero-photo { position: relative; margin: 0; border-radius: 22px; aspect-ratio: 7 / 4; box-shadow: 0 30px 70px -30px rgba(23,18,61,.55); }
@@ -270,7 +270,7 @@ kbd { font: 700 .8rem/1 var(--font); padding: .25rem .45rem; border-radius: 6px;
 .sp-ic svg { width: 32px; height: 32px; }
 .sp-kicker { margin: 0 0 .15rem; font-size: .85rem; font-weight: 700; color: var(--c); font-variant-numeric: tabular-nums; }
 .sector-panel h3 { margin: 0 0 .35rem; font-size: clamp(1.45rem, 2.4vw, 1.85rem); }
-.sector-panel .intro { margin: 0; font-size: 1.08rem; color: var(--muted); max-width: 40em; }
+.sector-panel .intro { margin: 0; font-size: clamp(.95rem, .3vw + .88rem, 1.02rem); color: var(--muted); max-width: 40em; }
 .sector-cols { display: grid; grid-template-columns: 1.15fr 1fr; gap: 1.4rem; padding: 1.5rem clamp(1.4rem, 3.2vw, 2.4rem); flex: 1; }
 .sector-cols h4 { margin: 0 0 .8rem; font-size: .95rem; color: var(--ink); }
 .sector-cols ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .55rem; }
@@ -501,4 +501,24 @@ svg.i { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width:
 @media (max-width: 1024px), (pointer: coarse) {
   .text-link { display: inline-flex; align-items: center; min-height: 44px; }
   .site-footer nav a { padding: .65rem 0; }
+}
+
+/* Area tabs on phones and small tablets: compact chips, filled when chosen */
+@media (max-width: 860px) {
+  .sector-list { gap: .5rem; padding: .25rem 2.5rem .35rem 0; scrollbar-width: none; scroll-padding-inline: 0 2.5rem;
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 2.75rem), transparent);
+            mask-image: linear-gradient(90deg, #000 calc(100% - 2.75rem), transparent); }
+  .sector-list::-webkit-scrollbar { display: none; }
+  .sector-list button { min-height: 44px; padding: .3rem 1rem .3rem .3rem; gap: .55rem; border-radius: 999px; border: 1px solid var(--line); background: #fff; font-size: .92rem; box-shadow: none; transition: background-color .25s ease, border-color .25s ease, color .25s ease; }
+  .sector-list button:hover { background: #f7f6fc; }
+  .sec-ic { width: 34px; height: 34px; border-radius: 50%; }
+  .sec-ic svg { width: 17px; height: 17px; }
+  .sector-list button:hover .sec-ic { transform: none; }
+  .sector-list button[aria-selected="true"] { background: var(--violet); border-color: var(--violet); color: #fff; box-shadow: 0 10px 20px -12px rgba(75, 63, 216, .75); }
+  .sector-list button[aria-selected="true"] .sec-ic { background: rgba(255, 255, 255, .18); color: #fff; }
+  .sector-list button .sec-progress { left: 46px; right: 16px; bottom: 6px; height: 2px; }
+  .sector-list button[aria-selected="true"] .sec-progress { background: rgba(255, 255, 255, .28); }
+  .sector-list button[aria-selected="true"] .sec-progress i { background: #fff; }
+  .explorer-bar { margin: -.4rem 0 .5rem; }
+  .auto-toggle { min-height: 40px; padding: .35rem .85rem .35rem .75rem; font-size: .85rem; }
 }
