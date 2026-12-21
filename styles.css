@@ -133,13 +133,21 @@ main[tabindex="-1"]:focus, section[tabindex="-1"]:focus { outline: none; }
 .path:hover { transform: translateY(-4px); box-shadow: 0 20px 50px -30px rgba(23,18,61,.45); }
 .path img { aspect-ratio: 4 / 3; object-fit: cover; width: 100%; }
 .path-body { padding: 1.4rem 1.4rem 1.6rem; display: flex; flex-direction: column; flex: 1; }
-.path-body h3 { font-size: 1.12rem; }
-.path-body ul { padding-left: 1.1rem; margin: 0 0 1.2rem; color: var(--muted); font-size: 1rem; }
-.path-body li { margin-bottom: .35rem; }
-.path-body .text-link { margin-top: auto; }
-.path-plain { background: linear-gradient(160deg, #4b3fd8, #6d6bff); color: #fff; border: 0; }
+.path-body h3 { font-size: 1.2rem; margin-bottom: .9rem; }
+.path-age { display: block; width: fit-content; margin-bottom: .6rem; padding: .3rem .65rem; border-radius: 999px; background: var(--lav); color: var(--violet); font-size: .8rem; font-weight: 700; letter-spacing: .02em; line-height: 1.2; }
+.path-body ul { padding-left: 1.1rem; margin: 0 0 1.5rem; color: var(--muted); font-size: 1rem; line-height: 1.45; }
+.path-body li { margin-bottom: .45rem; }
+.path-body li::marker { color: var(--violet-2); }
+.path-btn { margin-top: auto; width: 100%; }
+.path-plain { background: linear-gradient(160deg, #4b3fd8, #6d6bff); color: #fff; border-color: transparent; }
 .path-plain ul { color: #e4e2ff; }
-.path-plain .text-link { color: #fff; }
+.path-plain li::marker { color: #fff; }
+.path-plain .path-age { background: rgba(255,255,255,.16); color: #fff; }
+.path-plain .path-btn { color: var(--violet); }
+.path-media { aspect-ratio: 4 / 3; display: grid; place-items: center; border-bottom: 1px solid rgba(255,255,255,.16);
+  background: radial-gradient(circle at 25% 20%, rgba(255,255,255,.2), transparent 55%), radial-gradient(circle at 85% 95%, rgba(20,17,43,.28), transparent 60%); }
+.path-media-ic { width: 6.5rem; height: 6.5rem; border-radius: 50%; display: grid; place-items: center; color: #fff; font-size: 3rem;
+  background: rgba(255,255,255,.14); box-shadow: inset 0 0 0 1px rgba(255,255,255,.3), 0 0 0 16px rgba(255,255,255,.07), 0 0 0 34px rgba(255,255,255,.04); }
 
 /* Closing + footer */
 .closing { padding: clamp(4rem, 9vw, 6.5rem) 0; background: linear-gradient(135deg, #4b3fd8, #6d6bff 60%, #8f5ae8); color: #fff; }
@@ -189,6 +197,7 @@ main[tabindex="-1"]:focus, section[tabindex="-1"]:focus { outline: none; }
   body { font-size: 1rem; }
   .brand img { height: 42px; }
   .paths { grid-template-columns: 1fr; }
+  .path-media { aspect-ratio: 2 / 1; }
       .samples { gap: .45rem; }
                 .actions .btn { flex: 1 1 100%; }
   .vbox b { font-size: .62rem; padding: .2rem .35rem; }
