@@ -498,7 +498,7 @@ kbd { font: 700 .8rem/1 var(--font); padding: .25rem .45rem; border-radius: 6px;
 .sp-nav button { border: 0; background: none; font: 700 .95rem var(--font); color: var(--muted); cursor: pointer; padding: .5rem .2rem; min-height: 44px; display: inline-flex; align-items: center; gap: .4rem; transition: color .2s ease; }
 .sp-nav button:hover { color: var(--c); }
 .sp-nav .sp-next-btn { color: var(--c); }
-.sector-panel.swap .sp-head, .sector-panel.swap .sector-cols { animation: fadeUp .35s ease; }
+
 
 @media (max-width: 1080px) { .explorer { grid-template-columns: 240px 1fr; } .sector-cols { grid-template-columns: 1fr; } .sp-next { align-self: stretch; } }
 @media (max-width: 860px) {
@@ -713,3 +713,47 @@ svg.i { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width:
   .sec-photo-tall { max-width: none; margin-top: 1.5rem; }
   .sec-photo-tall img { aspect-ratio: 4 / 3; object-position: center 30%; }
 }
+
+/* Benefits explorer: auto-play */
+.explorer-bar { display: flex; justify-content: flex-end; margin: -.5rem 0 .9rem; }
+.auto-toggle { display: inline-flex; align-items: center; gap: .5rem; min-height: 40px; padding: .45rem .95rem .45rem .8rem; border-radius: 999px; border: 1px solid var(--line); background: #fff; color: var(--ink); font: 650 .9rem var(--font); cursor: pointer; transition: border-color .2s ease, color .2s ease; }
+.auto-toggle:hover { border-color: var(--violet-2); color: var(--violet); }
+.at-ic { position: relative; width: 10px; height: 12px; }
+.at-ic::before, .at-ic::after { content: ""; position: absolute; top: 0; width: 3px; height: 12px; border-radius: 1px; background: currentColor; }
+.at-ic::before { left: 1px; } .at-ic::after { right: 1px; }
+.auto-toggle.is-off .at-ic::after { display: none; }
+.auto-toggle.is-off .at-ic::before { left: 1px; width: 0; height: 0; background: none; border-radius: 0; border-style: solid; border-width: 6px 0 6px 10px; border-color: transparent transparent transparent currentColor; }
+.sec-progress { position: absolute; left: 14px; right: 14px; bottom: 5px; height: 3px; border-radius: 3px; overflow: hidden; pointer-events: none; }
+.sector-list button[aria-selected="true"] .sec-progress { background: #ecebff; }
+.sec-progress i { display: block; height: 100%; border-radius: inherit; background: var(--violet); transform-origin: left center; transform: scaleX(0); }
+.sector-list button[aria-selected="true"] .sec-progress i { animation: secFill var(--auto-dur, 7s) linear forwards; }
+.explorer.is-paused .sector-list button .sec-progress i { animation-play-state: paused; }
+.explorer.auto-off .sec-progress { display: none; }
+@keyframes secFill { to { transform: scaleX(1); } }
+
+/* Benefits explorer: change animation */
+.sector-panel .sp-head, .sector-panel .sector-cols { transition: opacity .18s ease, transform .18s ease; }
+.sector-panel.leaving .sp-head, .sector-panel.leaving .sector-cols { opacity: 0; transform: translateY(-8px); }
+.sector-panel.swap .sp-ic { animation: spIcon .55s cubic-bezier(.2, .9, .25, 1.2) both; }
+.sector-panel.swap .sp-head > div > * { animation: fadeUp .45s cubic-bezier(.2, .8, .2, 1) both; }
+.sector-panel.swap .sp-head > div > :nth-child(2) { animation-delay: .05s; }
+.sector-panel.swap .sp-head > div > :nth-child(3) { animation-delay: .1s; }
+.sector-panel.swap .sector-cols h4 { animation: fadeUp .45s cubic-bezier(.2, .8, .2, 1) .12s both; }
+.sector-panel.swap .sector-cols li { animation: fadeUp .45s cubic-bezier(.2, .8, .2, 1) both; animation-delay: calc(.16s + var(--i, 0) * .07s); }
+@keyframes spIcon { from { opacity: 0; transform: scale(.7) rotate(-8deg); } to { opacity: 1; transform: none; } }
+@media (max-width: 860px) {
+  .explorer { --auto-dur: 9s; }
+  .explorer-bar { margin: -.3rem 0 .6rem; }
+  .sec-progress { left: 10px; right: 10px; bottom: 3px; }
+}
+@media (prefers-reduced-motion: reduce) { .explorer-bar { display: none; } }
+
+/* Brand film */
+.film-band { background: radial-gradient(1000px 560px at 50% 62%, rgba(75,63,216,.34), transparent 70%), #05040c; color: #fff; }
+.film-band h2 { color: #fff; }
+.film-band .lead { color: #c8c6ee; margin-inline: auto; }
+.film-head { margin-inline: auto; text-align: center; }
+.film { margin: 0; }
+.film-frame { position: relative; border-radius: var(--radius); overflow: hidden; background: #05040c; box-shadow: 0 0 0 1px rgba(143,141,255,.3), 0 40px 90px -40px rgba(75,63,216,.9); }
+.film-video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #05040c; }
+.film figcaption { margin-top: 1rem; text-align: center; font-size: .9rem; color: #9d9ac4; }

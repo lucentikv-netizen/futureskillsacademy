@@ -16,6 +16,33 @@
   nav.addEventListener("click", e => { if (e.target.closest("a")) closeMenu(); });
   document.addEventListener("keydown", e => { if (e.key === "Escape" && nav.classList.contains("open")) { closeMenu(); toggle.focus(); } });
 
+  /* Brand film: plays muted while on screen; respects reduced motion and Save-Data */
+  const film = $(".film-video");
+  if (film) {
+    const filmBtn = $(".film-toggle");
+    const saveData = !!(navigator.connection && navigator.connection.saveData);
+    let userPaused = false;
+    const setBtn = playing => {
+      filmBtn.classList.toggle("paused", !playing);
+      filmBtn.setAttribute("aria-label", playing ? "Pause video" : "Play video");
+    };
+    const play = () => { const p = film.play(); if (p) p.catch(() => setBtn(false)); };
+    film.addEventListener("play", () => setBtn(true));
+    film.addEventListener("pause", () => setBtn(false));
+    filmBtn.addEventListener("click", () => {
+      if (film.paused) { userPaused = false; play(); } else { userPaused = true; film.pause(); }
+    });
+    if (reduceMotion || saveData) {
+      film.controls = true;
+      filmBtn.hidden = true;
+    } else if ("IntersectionObserver" in window) {
+      new IntersectionObserver(([en]) => {
+        if (en.intersectionRatio >= 0.4) { if (!userPaused) play(); }
+        else if (!film.paused) film.pause();
+      }, { threshold: [0, 0.4] }).observe(film);
+    }
+  }
+
   /* Keyboard arrows for any tablist */
   function arrowNav(list, onPick) {
     list.addEventListener("keydown", e => {
@@ -140,36 +167,95 @@
   const tick = icon('<path d="M5 12.5l4.5 4.5L19 7.5"/>');
   const spark = icon('<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/>');
   sectorList.innerHTML = sectors.map((s, i) =>
-    `<button role="tab" id="sector-tab-${i}" aria-controls="sector-panel" aria-selected="false" tabindex="-1"><span class="sec-ic">${icon(s.icon)}</span><span>${s.name}</span></button>`).join("");
+    `<button role="tab" id="sector-tab-${i}" aria-controls="sector-panel" aria-selected="false" tabindex="-1"><span class="sec-ic">${icon(s.icon)}</span><span>${s.name}</span><span class="sec-progress" aria-hidden="true"><i></i></span></button>`).join("");
   const sectorBtns = $$("button", sectorList);
-  let sectorNow = 0;
-  function showSector(n) {
+  const explorer = $(".explorer");
+  const autoBtn = $(".auto-toggle");
+  let sectorNow = 0, swapToken = 0;
+  function sectorHTML(n) {
     const s = sectors[n], prev = sectors[(n + sectors.length - 1) % sectors.length], next = sectors[(n + 1) % sectors.length];
-    sectorNow = n;
-    sectorBtns.forEach((b, i) => { b.setAttribute("aria-selected", String(i === n)); b.tabIndex = i === n ? 0 : -1; });
-    sectorPanel.setAttribute("aria-labelledby", `sector-tab-${n}`);
-    sectorPanel.innerHTML = `
+    return `
       <header class="sp-head">
         <span class="sp-ic" aria-hidden="true">${icon(s.icon)}</span>
         <div><p class="sp-kicker">${n + 1} of ${sectors.length}</p><h3>AI in ${s.name.toLowerCase()}</h3><p class="intro">${s.intro}</p></div>
       </header>
       <div class="sector-cols">
-        <div class="sp-today"><h4>Helping today</h4><ul>${s.today.map(t => `<li><span class="sp-mark" aria-hidden="true">${tick}</span>${t}</li>`).join("")}</ul></div>
-        <div class="sp-next"><h4>What could come next</h4><ul>${s.next.map(t => `<li><span class="sp-mark" aria-hidden="true">${spark}</span>${t}</li>`).join("")}</ul></div>
+        <div class="sp-today"><h4>Helping today</h4><ul>${s.today.map((t, k) => `<li style="--i:${k}"><span class="sp-mark" aria-hidden="true">${tick}</span>${t}</li>`).join("")}</ul></div>
+        <div class="sp-next"><h4>What could come next</h4><ul>${s.next.map((t, k) => `<li style="--i:${k + 1}"><span class="sp-mark" aria-hidden="true">${spark}</span>${t}</li>`).join("")}</ul></div>
       </div>
       <footer class="sp-nav">
         <button type="button" class="sp-prev" data-go="-1"><span aria-hidden="true">←</span> ${prev.name}</button>
         <button type="button" class="sp-next-btn" data-go="1">${next.name} <span aria-hidden="true">→</span></button>
       </footer>`;
-    if (!reduceMotion) { sectorPanel.classList.remove("swap"); void sectorPanel.offsetWidth; sectorPanel.classList.add("swap"); }
   }
-  function pickSector(i) {
-    showSector(i);
-    if (matchMedia("(max-width: 860px)").matches) {
-      const b = sectorBtns[i];
-      sectorList.scrollTo({ left: b.offsetLeft - (sectorList.clientWidth - b.offsetWidth) / 2, behavior: reduceMotion ? "auto" : "smooth" });
+  /* smooth: fade the old content out first (used by auto-play); user picks swap at once */
+  function showSector(n, smooth = false) {
+    sectorNow = n;
+    sectorBtns.forEach((b, i) => { b.setAttribute("aria-selected", String(i === n)); b.tabIndex = i === n ? 0 : -1; });
+    sectorPanel.setAttribute("aria-labelledby", `sector-tab-${n}`);
+    const t = ++swapToken;
+    const render = () => {
+      if (t !== swapToken) return;
+      sectorPanel.innerHTML = sectorHTML(n);
+      if (!reduceMotion) { sectorPanel.classList.remove("leaving", "swap"); void sectorPanel.offsetWidth; sectorPanel.classList.add("swap"); }
+    };
+    if (smooth && !reduceMotion && sectorPanel.firstElementChild) { sectorPanel.classList.add("leaving"); setTimeout(render, 180); }
+    else render();
+  }
+  function centreTab(i) {
+    if (!matchMedia("(max-width: 860px)").matches) return;
+    const b = sectorBtns[i];
+    sectorList.scrollTo({ left: b.offsetLeft - (sectorList.clientWidth - b.offsetWidth) / 2, behavior: reduceMotion ? "auto" : "smooth" });
+  }
+  function pickSector(i) { stopAuto(); showSector(i); centreTab(i); }
+
+  /* Keep the panel at the height of its tallest area, so the page below never jumps */
+  function lockHeight() {
+    const probe = sectorPanel.cloneNode(false);
+    ["id", "role", "aria-live", "aria-labelledby", "tabindex"].forEach(a => probe.removeAttribute(a));
+    probe.setAttribute("aria-hidden", "true");
+    probe.classList.remove("swap", "leaving");
+    probe.style.cssText = `position:absolute;left:-9999px;top:0;visibility:hidden;min-height:0;width:${sectorPanel.offsetWidth}px`;
+    document.body.appendChild(probe);
+    let max = 0;
+    sectors.forEach((_, i) => { probe.innerHTML = sectorHTML(i); max = Math.max(max, probe.offsetHeight); });
+    probe.remove();
+    sectorPanel.style.minHeight = max + "px";
+  }
+  let lastW = 0;
+  const relock = () => { if (sectorPanel.offsetWidth !== lastW) { lastW = sectorPanel.offsetWidth; lockHeight(); } };
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(relock);
+  let rT; addEventListener("resize", () => { clearTimeout(rT); rT = setTimeout(relock, 200); });
+
+  /* Auto-play: the progress bar on the active tab is the timer; when it fills, move on */
+  const auto = { stopped: reduceMotion, hover: false, focus: false, inView: false, hidden: document.hidden };
+  function syncAuto() {
+    const running = !auto.stopped && !auto.hover && !auto.focus && auto.inView && !auto.hidden;
+    explorer.classList.toggle("is-paused", !running);
+    explorer.classList.toggle("auto-off", auto.stopped);
+    sectorPanel.setAttribute("aria-live", auto.stopped ? "polite" : "off");
+    if (autoBtn) {
+      autoBtn.classList.toggle("is-off", auto.stopped);
+      $(".at-txt", autoBtn).textContent = auto.stopped ? "Play" : "Pause";
+      autoBtn.setAttribute("aria-label", auto.stopped ? "Play: move through the areas automatically" : "Pause automatic change");
     }
   }
+  function stopAuto() { if (!auto.stopped) { auto.stopped = true; syncAuto(); } }
+  sectorList.addEventListener("animationend", e => {
+    if (e.animationName !== "secFill" || auto.stopped) return;
+    const n = (sectorNow + 1) % sectors.length;
+    showSector(n, true); centreTab(n);
+  });
+  if (autoBtn) autoBtn.addEventListener("click", () => { auto.stopped = !auto.stopped; auto.focus = false; syncAuto(); });
+  explorer.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") { auto.hover = true; syncAuto(); } });
+  explorer.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") { auto.hover = false; syncAuto(); } });
+  explorer.addEventListener("focusin", e => { if (e.target.matches(":focus-visible")) { auto.focus = true; syncAuto(); } });
+  explorer.addEventListener("focusout", e => { if (!explorer.contains(e.relatedTarget)) { auto.focus = false; syncAuto(); } });
+  document.addEventListener("visibilitychange", () => { auto.hidden = document.hidden; syncAuto(); });
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([en]) => { auto.inView = en.intersectionRatio >= 0.3; syncAuto(); }, { threshold: [0, 0.3, 0.6, 1] }).observe(sectorList);
+  } else auto.inView = true;
+
   sectorBtns.forEach((b, i) => b.addEventListener("click", () => pickSector(i)));
   sectorPanel.addEventListener("click", e => {
     const go = e.target.closest("[data-go]");
@@ -178,8 +264,9 @@
     pickSector(n);
     sectorPanel.querySelector(go.dataset.go === "1" ? ".sp-next-btn" : ".sp-prev").focus({ preventScroll: true });
   });
-  arrowNav(sectorList, showSector);
+  arrowNav(sectorList, i => { stopAuto(); showSector(i); });
   showSector(0);
+  syncAuto();
 
   /* Quiz game: AI or not AI? */
   const questions = [
