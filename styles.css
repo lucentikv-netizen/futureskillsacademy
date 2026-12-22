@@ -37,7 +37,7 @@ main[tabindex="-1"]:focus, section[tabindex="-1"]:focus { outline: none; }
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 50px; padding: .8rem 1.35rem; border-radius: 8px; font: 700 1rem/1.2 var(--font); text-decoration: none; border: 2px solid transparent; cursor: pointer; transition: transform .15s ease, background-color .15s ease, border-color .15s ease, color .15s ease; }
 .btn:hover { transform: translateY(-1px); }
 .btn:active { transform: translateY(1px); }
-.btn.go::after, .f-link::after { content: ""; width: 7px; height: 7px; border-right: 2px solid currentColor; border-top: 2px solid currentColor; transform: rotate(45deg); margin-left: .1rem; transition: transform .15s ease; }
+.btn.go::after { content: ""; width: 7px; height: 7px; border-right: 2px solid currentColor; border-top: 2px solid currentColor; transform: rotate(45deg); margin-left: .1rem; transition: transform .15s ease; }
 .btn.go:hover::after { transform: translateX(3px) rotate(45deg); }
 .btn-primary { background: var(--violet); color: #fff; }
 .btn-primary:hover:hover { background: var(--violet-d); }
@@ -85,8 +85,6 @@ main[tabindex="-1"]:focus, section[tabindex="-1"]:focus { outline: none; }
 .section-head { max-width: 760px; margin-bottom: 2.6rem; }
 .note { margin-top: 2rem; font-weight: 650; color: var(--violet); font-size: 1.15rem; }
 
-/* Intro + features */
-.f-link { margin-top: auto; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; display: inline-flex; align-items: center; gap: .45rem; }
 
 /* What is AI */
 
@@ -115,13 +113,6 @@ main[tabindex="-1"]:focus, section[tabindex="-1"]:focus { outline: none; }
 .horizons article:nth-child(2) li { color: #c9c6e3; }
 .horizons ul { margin: 0; padding-left: 1.1rem; }
 .horizons li { margin-bottom: .6rem; color: var(--muted); }
-
-/* Careers */
-.skills { background: #fff; border: 1px solid var(--line); border-radius: 20px; padding: clamp(1.5rem, 3vw, 2.4rem); }
-.skills ol { margin: 0; padding-left: 1.4rem; color: var(--muted); }
-.skills li { margin-bottom: .9rem; }
-.skills strong { color: var(--ink); }
-.skills li::marker { font-weight: 800; color: var(--violet); }
 
 /* Accordion */
 
@@ -338,70 +329,12 @@ kbd { font: 700 .8rem/1 var(--font); padding: .25rem .45rem; border-radius: 6px;
   .sp-nav button { font-size: .88rem; }
 }
 
-/* Intro feature cards */
-.f-link { text-decoration: none; color: var(--c); padding-top: .4rem; }
-.f-link::after { transition: transform .2s ease; }
 /* Readable text versions of the area colours (icons keep the bright colour) */
 .sector-panel { --c-text: color-mix(in srgb, var(--c) 68%, #14112b); }
-.f-link, .sp-kicker, .sp-next h4, .sp-nav .sp-next-btn, .sp-nav button:hover { color: var(--c-text); }
+.sp-kicker, .sp-next h4, .sp-nav .sp-next-btn, .sp-nav button:hover { color: var(--c-text); }
 .sector-list { position: relative; }
 
 /* Announcement bar */
-
-/* Careers and skills */
-.careers-sub { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .8rem 1.5rem; margin: 2.4rem 0 1.1rem; }
-.careers-sub h3 { margin: 0; font-size: 1.3rem; }
-.job-tech { --g: #4b3fd8; } .job-people { --g: #6d6bff; } .job-field { --g: #3a2fb8; }
-.jobs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: .9rem; }
-.job { position: relative; display: flex; flex-direction: column; gap: .7rem; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 1.1rem 1.1rem 1rem; overflow: hidden; transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
-.job::before { content: ""; position: absolute; inset: 0 0 auto; height: 4px; background: var(--g); }
-.job:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--g) 35%, #fff); box-shadow: 0 18px 36px -24px color-mix(in srgb, var(--g) 70%, transparent); }
-.job-ic { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; font-size: 1.35rem; background: color-mix(in srgb, var(--g) 10%, #fff); }
-.job div { display: flex; flex-direction: column; flex: 1; }
-.job h4 { margin: 0 0 .3rem; font-size: 1rem; line-height: 1.3; }
-.job p { margin: 0 0 .8rem; color: var(--muted); font-size: .9rem; line-height: 1.45; }
-.job-tag { margin-top: auto; align-self: flex-start; font-size: .74rem; font-weight: 700; color: var(--g); background: color-mix(in srgb, var(--g) 9%, #fff); padding: .22rem .6rem; border-radius: 999px; }
-
-.every-job { display: flex; align-items: center; gap: 1.1rem; margin-top: 1.6rem; padding: 1.2rem 1.4rem; border-radius: 18px; background: linear-gradient(100deg, #4b3fd8, #6d6bff); color: #fff; box-shadow: 0 20px 44px -26px rgba(75,63,216,.8); }
-.every-ic { flex: none; width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; font-size: 1.6rem; background: rgba(255,255,255,.16); }
-.every-job p { margin: 0; font-size: 1.05rem; color: #ecebff; }
-.every-job strong { color: #fff; }
-
-.skills-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: .9rem; }
-.skill { --g: #4b3fd8; display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 1.2rem 1.2rem 1.1rem; transition: transform .2s ease, box-shadow .2s ease; }
-.skill:hover { transform: translateY(-3px); box-shadow: 0 18px 36px -24px rgba(23,18,61,.35); }
-.skill-human { --g: #6d6bff; } .skill-tech { --g: #4b3fd8; } .skill-both { --g: #4b3fd8; }
-.skill-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: .8rem; }
-.skill-ic { width: 46px; height: 46px; border-radius: 13px; display: grid; place-items: center; font-size: 1.4rem; background: color-mix(in srgb, var(--g) 10%, #fff); }
-.skill-n { font-weight: 800; font-size: 1.5rem; letter-spacing: -0.03em; color: color-mix(in srgb, var(--g) 22%, #fff); font-variant-numeric: tabular-nums; }
-.skill h4 { margin: 0 0 .3rem; font-size: 1.05rem; line-height: 1.3; }
-.skill p { margin: 0 0 .9rem; color: var(--muted); font-size: .93rem; line-height: 1.5; }
-.skill-tag { margin-top: auto; align-self: flex-start; font-size: .74rem; font-weight: 700; color: var(--g); background: color-mix(in srgb, var(--g) 9%, #fff); padding: .22rem .6rem; border-radius: 999px; }
-.skill-cta { padding: 0; background: #14112b; border-color: #14112b; }
-.skill-cta a { display: flex; flex-direction: column; height: 100%; padding: 1.2rem; color: #fff; text-decoration: none; border-radius: inherit; }
-.skill-cta .skill-ic { background: rgba(255,255,255,.1); margin-bottom: .8rem; }
-.skill-cta p { color: #c9c6f0; }
-.skill-cta .f-link { margin-top: auto; color: #fff; }
-.skill-cta:hover .f-link::after { transform: translateX(4px) rotate(45deg); }
-
-@media (max-width: 1080px) { .jobs { grid-template-columns: repeat(3, 1fr); } .skills-grid { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 640px) {
-  .jobs { grid-template-columns: 1fr 1fr; gap: .6rem; }
-  .job { padding: .9rem .85rem .85rem; }
-  .job h4 { font-size: .93rem; }
-  .job p { font-size: .84rem; }
-  .every-job { align-items: flex-start; padding: 1.1rem; }
-  .every-ic { width: 44px; height: 44px; font-size: 1.35rem; }
-  .every-job p { font-size: .98rem; }
-}
-@media (max-width: 420px) {
-  .skills-grid { grid-template-columns: 1fr; }
-  .job { gap: .55rem; padding: .8rem .75rem; }
-  .job-ic { width: 36px; height: 36px; font-size: 1.1rem; border-radius: 10px; }
-  .job h4 { font-size: .88rem; }
-  .job p { font-size: .8rem; margin-bottom: .6rem; }
-  .job-tag { font-size: .68rem; padding: .18rem .5rem; }
-}
 
 /* Hero boxes for the students-ai image */
 .vbox-boy { left: 41.5%; top: 12%; width: 17%; height: 24%; animation-delay: .8s; }
@@ -441,26 +374,12 @@ kbd { font: 700 .8rem/1 var(--font); padding: .25rem .45rem; border-radius: 6px;
 /* One brand colour: icons replace emojis */
 .sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
 svg.i { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; vertical-align: -.15em; }
-.job-ic, .skill-ic { color: var(--violet); background: var(--lav) !important; }
-.skill-cta .skill-ic, .every-ic { color: #fff; }
-.job-tech, .job-people, .job-field, .skill-human, .skill-tech, .skill-both { --g: #4b3fd8; }
-.skill-cta .skill-ic { background: rgba(255,255,255,.12) !important; color: #fff; }
 
 /* Mobile fixes */
-/* readable minimum text size for small labels */
-.job-tag, .skill-tag { font-size: .78rem; }
 @media (max-width: 640px) {
   /* tap targets at least 44px tall */
   .text-link { display: inline-flex; align-items: center; min-height: 44px; }
   .site-footer nav a { padding: .65rem 0; }
-    .job-tag { font-size: .75rem; }
-  /* skills: compact cards, icon beside the text */
-  .skill:not(.skill-cta) { display: grid; grid-template-columns: auto 1fr; column-gap: .9rem; padding: 1rem; }
-  .skill:not(.skill-cta) .skill-top { grid-row: 1 / span 3; align-self: start; margin: 0; }
-  .skill:not(.skill-cta) .skill-n { display: none; }
-  .skill:not(.skill-cta) > :not(.skill-top) { grid-column: 2; }
-  .skill:not(.skill-cta) p { margin-bottom: .6rem; }
-  .skill:not(.skill-cta) .skill-tag { justify-self: start; }
 }
 
 /* Section photos (Higgsfield, AI-generated) */
@@ -547,27 +466,64 @@ svg.i { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width:
   .sector-list button[aria-selected="true"] .sec-progress i { background: #fff; }
 }
 
-/* Jobs: auto-scrolling row (JS clones the list; without JS or with reduced motion it is a swipeable row) */
-.jobs-marquee { margin-inline: calc(-1 * clamp(0px, 2vw, 1rem)); overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
-.jobs-marquee::-webkit-scrollbar { display: none; }
-.jobs-track { display: flex; width: max-content; padding: 6px clamp(0px, 2vw, 1rem) 10px; }
-.jobs-marquee .jobs { display: flex; gap: 0; }
-.jobs-marquee .job { flex: 0 0 clamp(230px, 22vw, 270px); margin-right: .9rem; scroll-snap-align: start; }
-.jobs-marquee.is-running { overflow: hidden; scroll-snap-type: none; -webkit-mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); }
-.jobs-marquee.is-running .jobs-track { animation: logoScroll 60s linear infinite; }
-.jobs-marquee.is-running:hover .jobs-track, .jobs-marquee.is-running:focus-within .jobs-track, .jobs-marquee.is-paused .jobs-track { animation-play-state: paused; }
-@media (max-width: 640px) {
-  .jobs-marquee .job { flex-basis: 220px; margin-right: .7rem; }
-  .jobs-marquee.is-running .jobs-track { animation-duration: 45s; }
-}
+/* Careers: sub-headings */
+.careers-sub { margin: clamp(2.6rem, 5vw, 3.75rem) 0 1.25rem; }
+.careers-sub h3 { margin: 0; font-size: clamp(1.45rem, 2.4vw, 1.9rem); }
 
-/* Skills on phones: one card per row so the text has room (2 columns + side icon was too narrow) */
-@media (max-width: 640px) {
-  .skills-grid { grid-template-columns: 1fr; gap: .65rem; }
-  .skill:not(.skill-cta) { padding: .95rem 1rem; column-gap: .85rem; }
-  .skill:not(.skill-cta) .skill-ic { width: 42px; height: 42px; font-size: 1.25rem; border-radius: 12px; }
-  .skill h4 { font-size: 1rem; margin-bottom: .2rem; }
-  .skill p { font-size: .9rem; line-height: 1.45; }
-  .skill-tag { white-space: nowrap; }
-  .skill-cta a { padding: 1rem; }
+/* Icon tiles, shared by jobs and skills: solid violet = technical, pale = people, ink = field expert */
+.job-ic, .skill-ic { flex: none; width: 46px; height: 46px; border-radius: 13px; display: grid; place-items: center; font-size: 1.4rem; color: var(--violet); background: #ecebff; }
+.job-tech .job-ic, .skill-tech .skill-ic { color: #fff; background: var(--violet); }
+.job-field .job-ic { color: #fff; background: var(--ink); }
+
+/* Jobs: full-width auto-scrolling row (JS clones the list; without JS or with reduced motion it is a swipeable row) */
+.jobs-marquee { --edge: max(1.25rem, (100% - 1180px) / 2); overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: var(--edge); scrollbar-width: none; }
+.jobs-marquee::-webkit-scrollbar { display: none; }
+.jobs-track { display: flex; width: max-content; padding: 4px var(--edge) 8px; }
+.jobs { list-style: none; margin: 0; padding: 0; display: flex; }
+.job { flex: 0 0 300px; margin-right: 1rem; display: grid; grid-template-columns: auto 1fr; grid-template-rows: auto auto 1fr; align-items: center; padding: 1.35rem; background: #fff; border: 1px solid var(--line); border-radius: var(--radius); scroll-snap-align: start; transition: border-color .2s ease; }
+.job:hover { border-color: #b9b6ff; }
+.job h4 { grid-area: 2 / 1 / auto / -1; margin: 1.15rem 0 .35rem; font-size: 1.1rem; line-height: 1.25; letter-spacing: -0.015em; }
+.job p { grid-area: 3 / 1 / auto / -1; align-self: start; margin: 0; color: var(--muted); font-size: .97rem; line-height: 1.5; text-wrap: pretty; }
+.job-tag { grid-area: 1 / 2; justify-self: end; color: var(--muted); font-size: .85rem; font-weight: 600; }
+.jobs-marquee.is-running { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.jobs-marquee.is-running .jobs-track { padding-inline: 0; animation: logoScroll 75s linear infinite; }
+.jobs-marquee.is-running:hover .jobs-track, .jobs-marquee.is-paused .jobs-track { animation-play-state: paused; }
+
+/* The line that links jobs to skills */
+.every-job { margin: clamp(2.4rem, 5vw, 3.5rem) 0 0; max-width: 40em; font-size: clamp(1.2rem, 1.9vw, 1.5rem); line-height: 1.45; letter-spacing: -0.01em; color: var(--muted); text-wrap: pretty; }
+.every-job strong { color: var(--ink); font-weight: 700; }
+
+/* Skills: human on one side, technical on the other, working with AI where they meet */
+.skill-map { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: auto 1fr; gap: 1rem; }
+.skill-group, .skill-next { border-radius: 20px; padding: 1.6rem; }
+.skill-group { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line); }
+.skill-human, .skill-both { grid-row: 1 / span 2; }
+.skill-group h4, .skill-next h4 { margin: 0; font-size: 1.3rem; line-height: 1.25; letter-spacing: -0.02em; }
+.skill-group ul { list-style: none; margin: .5rem 0 0; padding: 0; }
+.skill-human ul { flex: 1; display: flex; flex-direction: column; }
+.skill-human .skill { flex: 1; }
+.skill { display: flex; gap: 1rem; align-items: center; padding: 1.1rem 0; }
+.skill + .skill { border-top: 1px solid var(--line); }
+.skill:last-child { padding-bottom: 0; }
+.skill h5 { margin: 0 0 .25rem; font-size: 1.05rem; font-weight: 650; line-height: 1.3; letter-spacing: -0.01em; text-wrap: balance; }
+.skill p { margin: 0; color: var(--muted); font-size: .97rem; line-height: 1.45; text-wrap: pretty; }
+.skill-both { overflow: hidden; color: #fff; background: var(--violet); border: 0; padding-top: calc(1.6rem + 1px); }
+.skill-both .skill p { color: #e4e2ff; }
+.skill-both .skill-ic { color: #fff; background: rgba(255, 255, 255, .16); }
+.skill-both img { flex: 1 1 0; min-height: 260px; width: calc(100% + 3.2rem); max-width: none; margin: 1.5rem -1.6rem -1.6rem; object-fit: cover; object-position: 50% 22%; }
+.skill-next { display: flex; flex-direction: column; justify-content: center; color: #fff; background: var(--ink); }
+.skill-next p { margin: .4rem 0 1.3rem; color: #c9c6f0; text-wrap: balance; }
+.skill-next .btn { align-self: flex-start; }
+
+@media (max-width: 1080px) {
+  .skill-map { grid-template-columns: 1fr 1fr; grid-template-rows: none; }
+  .skill-human, .skill-both { grid-row: auto; }
+}
+@media (max-width: 700px) {
+  .skill-map { grid-template-columns: 1fr; gap: .8rem; }
+  .skill-group, .skill-next { padding: 1.3rem; }
+  .skill-both img { flex: none; min-height: 0; height: auto; aspect-ratio: 4 / 3; width: calc(100% + 2.6rem); margin: 1.3rem -1.3rem -1.3rem; }
+  .skill-next .btn { align-self: stretch; }
+  .job { flex-basis: 264px; margin-right: .75rem; padding: 1.15rem; }
+  .jobs-marquee.is-running .jobs-track { animation-duration: 62s; }
 }

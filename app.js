@@ -330,7 +330,7 @@
 
     /* Gentle reveal on scroll */
     if (!reduceMotion) {
-      const items = $$(".section-head > p, .horizons article, .path, .job, .skill, .every-job");
+      const items = $$(".section-head > p, .horizons article, .path, .skill-group, .skill-next, .every-job");
       items.forEach(el => el.classList.add("reveal"));
       const revObs = new IntersectionObserver(entries => entries.forEach(en => {
         if (en.isIntersecting) { en.target.classList.add("in"); revObs.unobserve(en.target); }
