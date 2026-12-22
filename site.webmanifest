@@ -1,5 +1,11 @@
 {
+  "id": "/",
   "name": "Future Skills Academy",
+  "short_name": "Future Skills",
+  "description": "A free, plain-language guide to artificial intelligence for students, families and teachers.",
+  "lang": "en",
+  "start_url": "/",
+  "scope": "/",
   "icons": [
     {
       "src": "icon-192.png",
@@ -18,7 +24,7 @@
       "purpose": "maskable"
     }
   ],
-  "theme_color": "#05040C",
+  "theme_color": "#4b3fd8",
   "background_color": "#05040C",
   "display": "standalone"
 }

@@ -36,7 +36,9 @@
     cleanUrl();
   });
   if (location.hash) addEventListener("load", () => {
-    const t = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    let id = "";
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch { /* malformed link such as /#% */ }
+    const t = document.getElementById(id);
     if (t) t.scrollIntoView({ behavior: "instant" });
     cleanUrl();
   }, { once: true });
@@ -230,13 +232,15 @@
   if (canvas && canvas.getContext) {
     const ctx = canvas.getContext("2d");
     const hero = canvas.parentElement;
-    let w = 0, h = 0, nodes = [], running = false, raf = 0;
+    let w = 0, h = 0, nodes = [], running = false, inView = true, raf = 0;
     const mouse = { x: -9999, y: -9999 };
     function setup() {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const keepDots = nodes.length > 0 && hero.clientWidth === w;
       w = hero.clientWidth; h = hero.clientHeight;
       canvas.width = w * dpr; canvas.height = h * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (keepDots) return;
       const count = Math.round(Math.min(90, (w * h) / (w < 700 ? 16000 : 13000)));
       nodes = Array.from({ length: count }, () => ({
         x: Math.random() * w, y: Math.random() * h,
@@ -278,16 +282,20 @@
       draw(t);
       if (running) raf = requestAnimationFrame(tick);
     }
-    const start = () => { if (!running && !reduceMotion && !document.hidden) { running = true; raf = requestAnimationFrame(tick); } };
+    const start = () => { if (!running && inView && !reduceMotion && !document.hidden) { running = true; raf = requestAnimationFrame(tick); } };
     const stop = () => { running = false; cancelAnimationFrame(raf); };
     setup(); draw();
+    /* phones fire resize when the address bar hides: only react if the hero really changed size,
+       and only place new dots when its width changed */
+    const refit = () => { if (hero.clientWidth !== w || hero.clientHeight !== h) { setup(); draw(); } };
+    if (document.fonts) document.fonts.ready.then(refit);
     let resizeTimer;
-    window.addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(() => { setup(); draw(); }, 200); });
+    window.addEventListener("resize", () => { clearTimeout(resizeTimer); resizeTimer = setTimeout(refit, 200); });
     hero.addEventListener("pointermove", e => { const r = hero.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; });
     hero.addEventListener("pointerleave", () => { mouse.x = mouse.y = -9999; });
     document.addEventListener("visibilitychange", () => document.hidden ? stop() : start());
     if ("IntersectionObserver" in window) {
-      new IntersectionObserver(([en]) => en.isIntersecting ? start() : stop()).observe(hero);
+      new IntersectionObserver(([en]) => { inView = en.isIntersecting; if (inView) start(); else stop(); }).observe(hero);
     } else start();
   }
 
@@ -319,11 +327,13 @@
   const navLinks = $$('.site-nav a[href^="#"]:not(.btn)');
   const watched = navLinks.map(a => $(a.getAttribute("href"))).filter(Boolean);
   if ("IntersectionObserver" in window) {
+    const onScreen = new Set();
     const navObs = new IntersectionObserver(entries => {
-      entries.forEach(en => {
-        if (!en.isIntersecting) return;
-        navLinks.forEach(a => a.toggleAttribute("aria-current", a.getAttribute("href") === "#" + en.target.id));
-        navLinks.forEach(a => { if (a.hasAttribute("aria-current")) a.setAttribute("aria-current", "true"); });
+      entries.forEach(en => { if (en.isIntersecting) onScreen.add(en.target); else onScreen.delete(en.target); });
+      const current = watched.filter(s => onScreen.has(s)).pop();
+      navLinks.forEach(a => {
+        if (current && a.getAttribute("href") === "#" + current.id) a.setAttribute("aria-current", "true");
+        else a.removeAttribute("aria-current");
       });
     }, { rootMargin: "-45% 0px -50% 0px" });
     watched.forEach(s => navObs.observe(s));
@@ -333,7 +343,11 @@
       const items = $$(".section-head > p, .horizons article, .path, .skill-group, .skill-next, .every-job");
       items.forEach(el => el.classList.add("reveal"));
       const revObs = new IntersectionObserver(entries => entries.forEach(en => {
-        if (en.isIntersecting) { en.target.classList.add("in"); revObs.unobserve(en.target); }
+        if (!en.isIntersecting) return;
+        en.target.classList.add("in");
+        revObs.unobserve(en.target);
+        /* once it has faded in, drop the classes so they do not override the card's own hover effect */
+        setTimeout(() => en.target.classList.remove("reveal", "in"), 1000);
       }), { rootMargin: "0px 0px -8% 0px" });
       items.forEach(el => revObs.observe(el));
     }
