@@ -149,6 +149,19 @@ main[tabindex="-1"]:focus, section[tabindex="-1"]:focus { outline: none; }
 .path-media-ic { width: 6.5rem; height: 6.5rem; border-radius: 50%; display: grid; place-items: center; color: #fff; font-size: 3rem;
   background: rgba(255,255,255,.14); box-shadow: inset 0 0 0 1px rgba(255,255,255,.3), 0 0 0 16px rgba(255,255,255,.07), 0 0 0 34px rgba(255,255,255,.04); }
 
+/* Trending skills: chips under each age path. Subgrid keeps titles, lists and chips level across a row. */
+.trend { border-top: 1px solid var(--line); padding-top: 1rem; margin-bottom: 1.5rem; }
+.path-body .trend h4 { font-size: .9rem; margin-bottom: .6rem; }
+.path-body .trend ul { list-style: none; display: flex; flex-wrap: wrap; gap: .4rem; margin: 0; padding: 0; }
+.path-body .trend li { margin: 0; padding: .32rem .6rem; border-radius: 8px; background: var(--lav); color: var(--violet-d); font-size: .85rem; font-weight: 600; line-height: 1.25; }
+.path-plain .trend { border-color: rgba(255,255,255,.28); }
+.path-plain .path-body .trend li { background: rgba(20,17,43,.28); color: #fff; }
+@supports (grid-template-rows: subgrid) {
+  .paths > .path { display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: 0; }
+  .paths .path-body { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 0; }
+  .paths .path-btn { align-self: end; }
+}
+
 /* Learn by doing: hands-on project cards under the age paths */
 .hands-head { margin: clamp(2.8rem, 5vw, 4rem) 0 1.4rem; }
 .hands-head h3 { font-size: clamp(1.45rem, 2.4vw, 1.9rem); margin-bottom: .4rem; }
